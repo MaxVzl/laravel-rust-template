@@ -100,3 +100,17 @@ async fn logged_in_users_are_redirected_from_login(app: Application) -> laravel:
 
     Ok(())
 }
+
+#[laravel::test]
+async fn successful_logins_do_not_count_toward_the_throttle(app: Application) -> laravel::Result<()> {
+    let user = create!(User::factory() { password: "password" }).await?;
+
+    for _ in 0..7 {
+        app.post("/login")
+            .form([("email", user.email.as_str()), ("password", "password")])
+            .await
+            .assert_redirect_to("/dashboard");
+    }
+
+    Ok(())
+}

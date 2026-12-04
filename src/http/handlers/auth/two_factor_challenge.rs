@@ -40,7 +40,7 @@ pub async fn store(
     let limit = Limit::per_minute(5);
     let key = format!("two-factor:{}", user.id);
 
-    if let Err(throttled) = rate_limit::check(&key, limit).await? {
+    if let Err(throttled) = rate_limit::attempt(&key, limit).await? {
         let seconds = throttled.retry_after().as_secs().max(1);
         let message = format!("Too many login attempts. Please try again in {seconds} seconds.");
 
@@ -54,7 +54,6 @@ pub async fn store(
         let mut codes = user.two_factor_recovery_codes.as_deref().cloned().unwrap_or_default();
 
         let Some(position) = codes.iter().position(|stored| stored == recovery_code) else {
-            rate_limit::hit(&key, limit).await?;
             invalid!(recovery_code => "The provided two factor recovery code was invalid.");
         };
 
@@ -67,7 +66,6 @@ pub async fn store(
         let secret = user.two_factor_secret.as_deref().cloned().unwrap_or_default();
 
         if !two_factor::verify_code(user.id, &secret, code.unwrap_or_default()).await? {
-            rate_limit::hit(&key, limit).await?;
             invalid!(code => "The provided two factor authentication code was invalid.");
         }
     }

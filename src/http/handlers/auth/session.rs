@@ -30,15 +30,13 @@ pub async fn store(auth: Auth<User>, session: Session, login: ValidRequest<Login
     let limit = Limit::per_minute(5);
     let key = format!("login:{}|{}", login.email, login.request().ip());
 
-    if let Err(throttled) = rate_limit::check(&key, limit).await? {
+    if let Err(throttled) = rate_limit::attempt(&key, limit).await? {
         let seconds = throttled.retry_after().as_secs().max(1);
 
         invalid!(email => format!("Too many login attempts. Please try again in {seconds} seconds."));
     }
 
     let Some(user) = auth.validate(&login.email, &login.password).await? else {
-        rate_limit::hit(&key, limit).await?;
-
         invalid!(email => "These credentials do not match our records.");
     };
 

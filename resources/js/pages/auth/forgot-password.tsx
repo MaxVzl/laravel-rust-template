@@ -1,4 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
+import AlertStatus from '@/components/alert-status';
 import { CircleNotchIcon } from '@phosphor-icons/react';
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
@@ -12,11 +13,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
         <>
             <Head title="Forgot password" />
 
-            {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    {status}
-                </div>
-            )}
+            {status && <AlertStatus message={status} />}
 
             <div className="space-y-6">
                 <Form action={routes.password.email} method="post">

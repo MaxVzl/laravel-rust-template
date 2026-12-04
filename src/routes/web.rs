@@ -3,7 +3,7 @@ use laravel::http::middleware::PreventRequestForgery;
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::auth::session;
+use crate::http::handlers::auth::{registration, session};
 use crate::http::handlers::{dashboard, verification, welcome};
 
 pub fn routes(route: &mut Router) {
@@ -12,6 +12,8 @@ pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
         route.get("/login", session::create);
         route.post("/login", session::store);
+        route.get("/register", registration::create);
+        route.post("/register", registration::store);
     });
 
     route.middleware(Authenticate).group(|route| {

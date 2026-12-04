@@ -20,7 +20,7 @@ async fn a_dark_appearance_cookie_renders_the_dark_class(app: Application) -> la
 
     app.get("/settings/appearance")
         .acting_as(&user)
-        .cookie("appearance", "dark")
+        .header("cookie", "appearance=dark")
         .await
         .assert_see("class=\"dark\"");
 
@@ -33,7 +33,7 @@ async fn other_appearances_do_not_render_the_dark_class(app: Application) -> lar
 
     app.get("/settings/appearance")
         .acting_as(&user)
-        .cookie("appearance", "light")
+        .header("cookie", "appearance=light")
         .await
         .assert_dont_see("class=\"dark\"");
 

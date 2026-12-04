@@ -1,3 +1,4 @@
+use laravel::cookie::EncryptCookies;
 use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
 
@@ -20,6 +21,7 @@ pub fn configure() -> ApplicationBuilder {
                 .health("/up");
         })
         .with_middleware(|middleware, _| {
+            middleware.replace(EncryptCookies::except(["appearance", "sidebar_state"]));
             middleware.web(|web| {
                 web.append(handle_appearance::handle_appearance)
                     .append(inertia::middleware(HandleInertiaRequests))

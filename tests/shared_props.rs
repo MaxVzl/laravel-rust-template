@@ -30,7 +30,7 @@ async fn the_logged_in_user_is_shared_without_secrets(app: Application) -> larav
 #[laravel::test]
 async fn a_closed_sidebar_cookie_is_shared(app: Application) {
     app.get("/")
-        .cookie("sidebar_state", "false")
+        .header("cookie", "sidebar_state=false")
         .await
         .assert_inertia()
         .equals("sidebarOpen", false);

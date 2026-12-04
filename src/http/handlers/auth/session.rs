@@ -3,7 +3,7 @@ use laravel::hash::Password;
 use laravel::inertia::{self, Inertia, Page, props};
 use laravel::prelude::*;
 use laravel::rate_limit::{self, Limit};
-use laravel::validation::ValidRequest;
+use laravel::validation::{ValidRequest, invalid};
 
 use crate::http::handlers::dashboard;
 use crate::models::User;
@@ -29,7 +29,11 @@ pub async fn store(auth: Auth<User>, login: ValidRequest<Login>) -> laravel::Res
     let limit = Limit::per_minute(5);
     let key = format!("login:{}|{}", login.email, login.request().ip());
 
-    rate_limit::check(&key, limit).await??;
+    if let Err(throttled) = rate_limit::check(&key, limit).await? {
+        let seconds = throttled.retry_after().as_secs().max(1);
+
+        invalid!(email => format!("Too many login attempts. Please try again in {seconds} seconds."));
+    }
 
     if let Err(error) = auth
         .attempt(&login.email, &login.password)

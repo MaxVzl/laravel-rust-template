@@ -65,6 +65,7 @@ async fn login_is_throttled_after_five_failures(app: Application) -> laravel::Re
     app.post("/login")
         .form([("email", user.email.as_str()), ("password", "password")])
         .await
+        .assert_invalid(&["email"])
         .assert_guest();
 
     Ok(())

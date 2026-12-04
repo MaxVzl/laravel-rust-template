@@ -1,3 +1,4 @@
+use app::models::Passkey;
 use app::models::User;
 use laravel::model::create;
 use laravel::testing::TestResponse;
@@ -60,6 +61,34 @@ async fn the_current_password_must_match(app: Application) -> laravel::Result<()
         ])
         .await
         .assert_invalid(&["current_password"]);
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn the_security_page_lists_the_users_passkeys(app: Application) -> laravel::Result<()> {
+    let user = create!(User::factory() { password: "password" }).await?;
+    Passkey::factory().for_(Passkey::user, &user).count(2).create().await?;
+    Passkey::factory().create().await?;
+    let confirmed = confirmed_session(&app, &user).await;
+
+    app.get("/settings/security")
+        .with_cookies_from(&confirmed)
+        .await
+        .assert_inertia()
+        .component("settings/security")
+        .equals("canManagePasskeys", true)
+        .has_count("passkeys", 2)
+        .first("passkeys", |passkey| {
+            passkey
+                .has("id")
+                .has("name")
+                .equals("authenticator", serde_json::Value::Null)
+                .has("created_at_diff")
+                .equals("last_used_at_diff", serde_json::Value::Null)
+                .missing("credential")
+                .missing("credential_id")
+        });
 
     Ok(())
 }

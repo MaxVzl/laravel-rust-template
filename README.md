@@ -25,10 +25,9 @@ This application ships with the equivalent of Laravel's React starter kit, built
 - Email verification.
 - Password confirmation for sensitive pages.
 - Two-factor authentication (TOTP, recovery codes).
+- Passkeys (WebAuthn): sign in without a password, confirm your password with a passkey. `APP_URL` (scheme, host and port) must match the URL you open in the browser, otherwise WebAuthn ceremonies fail. Single-use ceremonies also need a server-side session driver (database or redis), not the cookie driver.
 - A dashboard behind authentication.
-- Profile, security (password) and appearance settings, including account deletion.
-
-Passkeys are not included yet.
+- Profile, security (password, two-factor authentication, passkeys) and appearance settings, including account deletion.
 
 Inertia history encryption needs HTTPS or localhost, because it relies on the browser's Web Crypto API.
 

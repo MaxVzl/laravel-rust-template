@@ -1,4 +1,4 @@
-use app::models::User;
+use app::models::{Passkey, User};
 use laravel::model::create;
 use laravel::testing::prelude::*;
 
@@ -140,6 +140,27 @@ async fn json_requests_get_423_without_remembering_the_url(app: Application) -> 
         .form([("password", "password")])
         .await
         .assert_redirect_to("/dashboard");
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn the_confirm_page_shares_whether_the_user_has_passkeys(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+
+    app.get("/user/confirm-password")
+        .acting_as(&user)
+        .await
+        .assert_inertia()
+        .equals("hasPasskeys", false);
+
+    Passkey::factory().for_(Passkey::user, &user).create().await?;
+
+    app.get("/user/confirm-password")
+        .acting_as(&user)
+        .await
+        .assert_inertia()
+        .equals("hasPasskeys", true);
 
     Ok(())
 }

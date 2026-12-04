@@ -2,10 +2,10 @@ use laravel::auth::{Authenticatable, MustVerifyEmail, RememberToken};
 use laravel::crypt::Encrypted;
 use laravel::hash::PasswordHash;
 use laravel::mail::Address;
-use laravel::model::{Faker, IntoCreate, create, factory, model};
+use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
 
-use super::two_factor;
+use super::{Passkey, two_factor};
 
 #[model]
 #[derive(Authenticatable, MustVerifyEmail)]
@@ -25,6 +25,9 @@ pub struct User {
     pub two_factor_confirmed_at: Option<Timestamp>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+
+    #[has_many]
+    pub passkeys: HasMany<Passkey>,
 }
 
 impl User {

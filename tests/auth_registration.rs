@@ -5,7 +5,11 @@ use laravel::testing::prelude::*;
 
 #[laravel::test]
 async fn the_registration_page_renders(app: Application) {
-    app.get("/register").await.assert_inertia().component("auth/register");
+    app.get("/register")
+        .await
+        .assert_inertia()
+        .component("auth/register")
+        .equals("passwordRules", "minlength: 8;");
 }
 
 #[laravel::test]

@@ -1,6 +1,6 @@
 use laravel::auth::{Auth, EmailVerification};
 use laravel::hash::Password;
-use laravel::inertia::{self, Page};
+use laravel::inertia::{self, Page, props};
 use laravel::model::create;
 use laravel::prelude::*;
 
@@ -20,7 +20,7 @@ pub struct Register {
 }
 
 pub async fn create() -> Page {
-    inertia::render("auth/register", ())
+    inertia::render("auth/register", props! { passwordRules => "minlength: 8;" })
 }
 
 pub async fn store(

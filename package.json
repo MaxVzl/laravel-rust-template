@@ -27,7 +27,6 @@
         "class-variance-authority": "^0.7.1",
         "cn": "^0.5.2",
         "input-otp": "^1.5.0",
-        "lucide-react": "^1.87.0",
         "react": "^19.3.0",
         "react-dom": "^19.3.0",
         "shadcn": "^4.24.1",

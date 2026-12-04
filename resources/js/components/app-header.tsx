@@ -1,5 +1,11 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid, Menu, Search } from 'lucide-react';
+import {
+    BookOpenIcon,
+    FolderIcon,
+    SquaresFourIcon,
+    ListIcon,
+    MagnifyingGlassIcon,
+} from '@phosphor-icons/react';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -43,7 +49,7 @@ const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: routes.dashboard,
-        icon: LayoutGrid,
+        icon: SquaresFourIcon,
     },
 ];
 
@@ -51,12 +57,12 @@ const rightNavItems: NavItem[] = [
     {
         title: 'Repository',
         href: 'https://github.com/laravel/react-starter-kit',
-        icon: Folder,
+        icon: FolderIcon,
     },
     {
         title: 'Documentation',
         href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
+        icon: BookOpenIcon,
     },
 ];
 
@@ -85,7 +91,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                     />
                                 }
                             >
-                                <Menu className="h-5 w-5" />
+                                <ListIcon className="h-5 w-5" />
                             </SheetTrigger>
                             <SheetContent
                                 side="left"
@@ -185,7 +191,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                 size="icon"
                                 className="group h-9 w-9 cursor-pointer"
                             >
-                                <Search className="!size-5 opacity-80 group-hover:opacity-100" />
+                                <MagnifyingGlassIcon className="!size-5 opacity-80 group-hover:opacity-100" />
                             </Button>
                             <div className="ml-1 hidden gap-1 lg:flex">
                                 {rightNavItems.map((item) => (

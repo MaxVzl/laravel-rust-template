@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { ChevronsUpDown } from 'lucide-react';
+import { CaretUpDownIcon } from '@phosphor-icons/react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -38,7 +38,7 @@ export function NavUser() {
                         }
                     >
                         <UserInfo user={auth.user} />
-                        <ChevronsUpDown className="ml-auto size-4" />
+                        <CaretUpDownIcon className="ml-auto size-4" />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                         className="w-(--anchor-width) min-w-56 rounded-lg"

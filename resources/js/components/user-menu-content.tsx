@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { LogOut, Settings } from 'lucide-react';
+import { SignOutIcon, GearIcon } from '@phosphor-icons/react';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
@@ -42,7 +42,7 @@ export function UserMenuContent({ user }: Props) {
                         />
                     }
                 >
-                    <Settings className="mr-2" />
+                    <GearIcon className="mr-2" />
                     Settings
                 </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -60,7 +60,7 @@ export function UserMenuContent({ user }: Props) {
                     />
                 }
             >
-                <LogOut className="mr-2" />
+                <SignOutIcon className="mr-2" />
                 Log out
             </DropdownMenuItem>
         </>

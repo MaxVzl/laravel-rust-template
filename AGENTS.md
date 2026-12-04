@@ -34,6 +34,12 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - Write expressive, direct, idiomatic Rust. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers). Use comments sparingly—only for a non-obvious *why*, never to narrate what the code does.
 - Keep tests straightforward and focused on app behavior. Write HTTP feature tests (`app.get`, `app.post`, etc.) with subsystem fakes (`queue::fake`, `mail::fake`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files. Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
 
+## Branches and Releases
+
+- `main` is protected: every change goes through a pull request, squash-merged, with the `Rust` and `Frontend` CI checks green.
+- The PR title becomes the commit on `main`, so it must follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `feat!:`, `chore:`, `ci:`, `docs:`…). Name branches after the type (`feat/<slug>`, `fix/<slug>`).
+- Releases are automated by release-please: it keeps a release PR open that bumps `Cargo.toml` and updates `CHANGELOG.md`; merging it tags `vX.Y.Z` and publishes the GitHub release. Never edit the version, the changelog or the tags by hand.
+
 ## Skills
 
 Load the relevant skill under `.agents/skills/` when working on these areas:

@@ -18,12 +18,7 @@ pub struct Credential(pub WebauthnPasskey);
 impl Credential {
     /// The credential id as the base64url string stored in `passkeys.credential_id`.
     pub fn id(&self) -> String {
-        let serialized = serde_json::to_value(&self.0).expect("a passkey serializes to JSON");
-
-        serialized["cred"]["cred_id"]
-            .as_str()
-            .expect("the credential id serializes as a base64url string")
-            .to_owned()
+        URL_SAFE_NO_PAD.encode(self.0.cred_id())
     }
 }
 

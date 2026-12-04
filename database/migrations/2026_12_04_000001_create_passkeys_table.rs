@@ -10,6 +10,8 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
             table.text("credential");
             table.timestamp("last_used_at").nullable();
             table.timestamps();
+
+            table.index(["user_id"]);
         })
         .await
 }

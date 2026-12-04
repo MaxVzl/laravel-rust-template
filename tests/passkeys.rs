@@ -53,3 +53,13 @@ async fn passkeys_are_deleted_with_their_user(_app: Application) -> laravel::Res
 async fn the_relying_party_is_built_from_the_app_url(_app: Application) {
     app::webauthn::webauthn().expect("APP_URL is a valid relying party origin");
 }
+
+#[laravel::test]
+async fn the_stored_credential_id_matches_the_credential(_app: Application) -> laravel::Result<()> {
+    let passkey = Passkey::factory().create().await?;
+    let stored = passkey.fresh().await?.expect("the passkey still exists");
+
+    assert_eq!(stored.credential.id(), stored.credential_id);
+
+    Ok(())
+}

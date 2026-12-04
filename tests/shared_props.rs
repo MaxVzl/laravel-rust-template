@@ -22,7 +22,23 @@ async fn the_logged_in_user_is_shared_without_secrets(app: Application) -> larav
         .assert_inertia()
         .equals("auth.user.email", user.email.as_str())
         .missing("auth.user.password")
+        .equals("auth.user.two_factor_enabled", false)
         .missing("auth.user.remember_token");
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn two_factor_state_is_shared_without_secrets(app: Application) -> laravel::Result<()> {
+    let user = User::factory().with_two_factor().create().await?;
+
+    app.get("/")
+        .acting_as(&user)
+        .await
+        .assert_inertia()
+        .equals("auth.user.two_factor_enabled", true)
+        .missing("auth.user.two_factor_secret")
+        .missing("auth.user.two_factor_recovery_codes");
 
     Ok(())
 }

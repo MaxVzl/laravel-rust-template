@@ -203,6 +203,24 @@ async fn passkey_login_is_throttled(app: Application) -> laravel::Result<()> {
 }
 
 #[laravel::test]
+async fn passkey_confirmation_is_throttled(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let options = || {
+        app.get("/user/confirm-password/passkey/options")
+            .acting_as(&user)
+            .header("accept", "application/json")
+    };
+
+    for _ in 0..10 {
+        options().await.assert_ok();
+    }
+
+    options().await.assert_too_many_requests();
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn confirmation_options_list_only_the_users_credentials(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let mine = Passkey::factory().for_(Passkey::user, &user).count(2).create().await?;

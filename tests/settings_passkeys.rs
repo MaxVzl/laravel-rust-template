@@ -63,6 +63,24 @@ async fn registration_options_are_wrapped_and_exclude_existing_credentials(app: 
 }
 
 #[laravel::test]
+async fn passkey_registration_is_throttled(app: Application) -> laravel::Result<()> {
+    let user = create!(User::factory() { password: "password" }).await?;
+    let session = confirmed_session(&app, &user).await;
+
+    for _ in 0..10 {
+        registration_options(&app, &session).await;
+    }
+
+    app.get("/user/passkeys/options")
+        .with_cookies_from(&session)
+        .header("accept", "application/json")
+        .await
+        .assert_too_many_requests();
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn a_passkey_can_be_registered(app: Application) -> laravel::Result<()> {
     let user = create!(User::factory() { password: "password" }).await?;
     let session = confirmed_session(&app, &user).await;

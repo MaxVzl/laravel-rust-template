@@ -42,8 +42,12 @@ pub fn routes(route: &mut Router) {
         route.patch("/settings/profile", profile::update);
         route.get("/user/confirm-password", password_confirmation::show);
         route.post("/user/confirm-password", password_confirmation::store);
-        route.get("/user/confirm-password/passkey/options", passkey_confirmation::options);
-        route.post("/user/confirm-password/passkey", passkey_confirmation::store);
+        route
+            .get("/user/confirm-password/passkey/options", passkey_confirmation::options)
+            .middleware(Throttle::per_minute(10).bucket("passkeys"));
+        route
+            .post("/user/confirm-password/passkey", passkey_confirmation::store)
+            .middleware(Throttle::per_minute(10).bucket("passkeys"));
         route.get("/verify-email", email_verification::show);
         route
             .post("/email/verification-notification", email_verification::store)
@@ -91,10 +95,12 @@ pub fn routes(route: &mut Router) {
                 .middleware(require_password::require_password);
             route
                 .get("/user/passkeys/options", passkeys::options::show)
-                .middleware(require_password::require_password);
+                .middleware(require_password::require_password)
+                .middleware(Throttle::per_minute(10).bucket("passkeys"));
             route
                 .post("/user/passkeys", passkeys::store)
-                .middleware(require_password::require_password);
+                .middleware(require_password::require_password)
+                .middleware(Throttle::per_minute(10).bucket("passkeys"));
             route
                 .delete("/user/passkeys/{passkey}", passkeys::destroy)
                 .middleware(require_password::require_password);

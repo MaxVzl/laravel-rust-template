@@ -30,7 +30,10 @@ async fn new_users_can_register(app: Application) -> laravel::Result<()> {
         .await?
         .expect("the user was created");
 
-    app.get("/dashboard").acting_as(&user).await.assert_ok();
+    app.get("/dashboard")
+        .acting_as(&user)
+        .await
+        .assert_redirect_to("/verify-email");
     assert_eq!(mail.queued::<VerificationEmail>().len(), 1);
 
     Ok(())

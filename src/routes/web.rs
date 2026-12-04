@@ -1,10 +1,10 @@
-use laravel::auth::{Authenticate, RedirectIfAuthenticated};
+use laravel::auth::{Authenticate, RedirectIfAuthenticated, RequireVerifiedEmail};
 use laravel::http::middleware::PreventRequestForgery;
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::auth::{password_reset, registration, session};
-use crate::http::handlers::{dashboard, verification, welcome};
+use crate::http::handlers::auth::{email_verification, password_reset, registration, session};
+use crate::http::handlers::{dashboard, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -24,13 +24,21 @@ pub fn routes(route: &mut Router) {
 
     route.middleware(Authenticate).group(|route| {
         route.post("/logout", session::destroy);
-        route.get("/dashboard", dashboard::show);
+        route.get("/verify-email", email_verification::show);
+        route
+            .post("/email/verification-notification", email_verification::store)
+            .middleware(Throttle::per_minute(6).bucket("verification-resend"));
+        route
+            .get("/verify-email/{id}/{hash}", email_verification::verify)
+            .middleware(Throttle::per_minute(6).bucket("verification-verify"));
     });
 
     route
-        .get("/verify-email/{id}/{hash}", verification::verify)
         .middleware(Authenticate)
-        .middleware(Throttle::per_minute(6).bucket("verification-verify"));
+        .middleware(RequireVerifiedEmail)
+        .group(|route| {
+            route.get("/dashboard", dashboard::show);
+        });
 
     route
         .fallback(async || laravel::abort(404))

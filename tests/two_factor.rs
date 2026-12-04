@@ -33,9 +33,35 @@ async fn the_current_code_is_accepted_once(_app: Application) -> laravel::Result
 }
 
 #[laravel::test]
-async fn a_wrong_code_is_rejected(_app: Application) -> laravel::Result<()> {
+async fn a_wrong_code_is_rejected(app: Application) -> laravel::Result<()> {
+    // Stand on the middle step so the codes of steps -1, 0 and +1 are all known.
+    let previous = two_factor::current_code(TEST_TWO_FACTOR_SECRET);
+    app.travel(30.seconds());
+    let current = two_factor::current_code(TEST_TWO_FACTOR_SECRET);
+    app.travel(30.seconds());
+    let next = two_factor::current_code(TEST_TWO_FACTOR_SECRET);
+    app.travel_back();
+    app.travel(30.seconds());
+
+    let wrong = (0..1_000_000)
+        .map(|n| format!("{n:06}"))
+        .find(|code| ![&previous, &current, &next].contains(&code))
+        .unwrap();
+
+    assert!(!two_factor::verify_code(1, TEST_TWO_FACTOR_SECRET, &wrong).await?);
     assert!(!two_factor::verify_code(1, TEST_TWO_FACTOR_SECRET, "abcdef").await?);
     assert!(!two_factor::verify_code(1, TEST_TWO_FACTOR_SECRET, "").await?);
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn a_code_from_the_previous_step_is_accepted(app: Application) -> laravel::Result<()> {
+    let code = two_factor::current_code(TEST_TWO_FACTOR_SECRET);
+
+    app.travel(30.seconds());
+
+    assert!(two_factor::verify_code(1, TEST_TWO_FACTOR_SECRET, &code).await?);
 
     Ok(())
 }

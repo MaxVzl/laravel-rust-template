@@ -2,11 +2,11 @@ use base64::Engine;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use laravel::crypt::Encrypted;
 use laravel::db;
-use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
+use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model, update};
 use laravel::time::Timestamp;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
-use webauthn_rs::prelude::Passkey as WebauthnPasskey;
+use webauthn_rs::prelude::{AuthenticationResult, Passkey as WebauthnPasskey};
 
 use super::User;
 
@@ -18,7 +18,12 @@ pub struct Credential(pub WebauthnPasskey);
 impl Credential {
     /// The credential id as the base64url string stored in `passkeys.credential_id`.
     pub fn id(&self) -> String {
-        URL_SAFE_NO_PAD.encode(self.0.cred_id())
+        Self::encode_id(self.0.cred_id())
+    }
+
+    /// A raw credential id as the base64url string stored in `passkeys.credential_id`.
+    pub fn encode_id(id: &[u8]) -> String {
+        URL_SAFE_NO_PAD.encode(id)
     }
 }
 
@@ -36,6 +41,22 @@ pub struct Passkey {
 
     #[belongs_to]
     pub user: BelongsTo<User>,
+}
+
+impl Passkey {
+    /// Stores the authenticator's new signature counter and when the passkey was last used.
+    pub async fn record_use(mut self, result: &AuthenticationResult) -> laravel::Result<()> {
+        let mut credential = self.credential.0.clone();
+        credential.update_credential(result);
+
+        update!(self {
+            credential: Credential(credential),
+            last_used_at: laravel::now()
+        })
+        .await?;
+
+        Ok(())
+    }
 }
 
 #[factory(Passkey)]

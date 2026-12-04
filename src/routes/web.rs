@@ -4,7 +4,8 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
 use crate::http::handlers::auth::{
-    email_verification, password_confirmation, password_reset, registration, session, two_factor_challenge,
+    email_verification, passkey_confirmation, passkey_login, password_confirmation, password_reset, registration,
+    session, two_factor_challenge,
 };
 use crate::http::handlers::settings::{passkeys, password, profile, security, two_factor};
 use crate::http::handlers::{dashboard, welcome};
@@ -26,6 +27,12 @@ pub fn routes(route: &mut Router) {
             .middleware(Throttle::per_minute(6).bucket("password-reset"));
         route.get("/reset-password/{token}", password_reset::edit);
         route.post("/reset-password", password_reset::update);
+        route
+            .get("/passkeys/login/options", passkey_login::options)
+            .middleware(Throttle::per_minute(10).bucket("passkeys"));
+        route
+            .post("/passkeys/login", passkey_login::store)
+            .middleware(Throttle::per_minute(10).bucket("passkeys"));
     });
 
     route.middleware(Authenticate).group(|route| {
@@ -35,6 +42,8 @@ pub fn routes(route: &mut Router) {
         route.patch("/settings/profile", profile::update);
         route.get("/user/confirm-password", password_confirmation::show);
         route.post("/user/confirm-password", password_confirmation::store);
+        route.get("/user/confirm-password/passkey/options", passkey_confirmation::options);
+        route.post("/user/confirm-password/passkey", passkey_confirmation::store);
         route.get("/verify-email", email_verification::show);
         route
             .post("/email/verification-notification", email_verification::store)

@@ -24,10 +24,11 @@ This application ships with the equivalent of Laravel's React starter kit, built
 - Registration, login, logout and password reset.
 - Email verification.
 - Password confirmation for sensitive pages.
+- Two-factor authentication (TOTP, recovery codes).
 - A dashboard behind authentication.
 - Profile, security (password) and appearance settings, including account deletion.
 
-Two-factor authentication and passkeys are not included yet.
+Passkeys are not included yet.
 
 Inertia history encryption needs HTTPS or localhost, because it relies on the browser's Web Crypto API.
 

@@ -118,3 +118,28 @@ async fn a_confirmation_expires_after_three_hours(app: Application) -> laravel::
 
     Ok(())
 }
+
+#[laravel::test]
+async fn json_requests_get_423_without_remembering_the_url(app: Application) -> laravel::Result<()> {
+    let user = create!(User::factory() { password: "password" }).await?;
+
+    let login = app
+        .post("/login")
+        .form([("email", user.email.as_str()), ("password", "password")])
+        .await;
+
+    let blocked = app
+        .get("/settings/security")
+        .with_cookies_from(&login)
+        .header("accept", "application/json")
+        .await;
+    blocked.assert_status(423);
+
+    app.post("/user/confirm-password")
+        .with_cookies_from(&blocked)
+        .form([("password", "password")])
+        .await
+        .assert_redirect_to("/dashboard");
+
+    Ok(())
+}

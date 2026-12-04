@@ -24,6 +24,10 @@ pub async fn require_password(session: Session, request: Request, next: Next) ->
         return Ok(next.run(request).await);
     }
 
+    if request.wants_json() {
+        return Ok(laravel::abort(423).into_response());
+    }
+
     // `Redirect::intended` reads this key, but only `Authenticate` writes it publicly.
     if request.method().as_str() == "GET" {
         session.put("url.intended", request.full_url());

@@ -4,6 +4,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::model::create;
 use laravel::prelude::*;
 
+use crate::http::handlers::auth::PASSWORD_RULES;
 use crate::http::handlers::dashboard;
 use crate::models::User;
 
@@ -20,7 +21,7 @@ pub struct Register {
 }
 
 pub async fn create() -> Page {
-    inertia::render("auth/register", props! { passwordRules => "minlength: 8;" })
+    inertia::render("auth/register", props! { passwordRules => PASSWORD_RULES })
 }
 
 pub async fn store(

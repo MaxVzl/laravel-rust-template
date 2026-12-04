@@ -29,6 +29,8 @@ This application ships with the equivalent of Laravel's React starter kit, built
 
 Two-factor authentication and passkeys are not included yet.
 
+Inertia history encryption needs HTTPS or localhost, because it relies on the browser's Web Crypto API.
+
 After running `laravel migrate` and `laravel db:seed`, you can sign in with the seeded test account:
 
 - Email: `test@example.com`

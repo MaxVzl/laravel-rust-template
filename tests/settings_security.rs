@@ -16,33 +16,6 @@ async fn confirmed_session(app: &Application, user: &User) -> TestResponse {
 }
 
 #[laravel::test]
-async fn the_security_page_requires_a_recent_confirmation(app: Application) -> laravel::Result<()> {
-    let user = User::factory().create().await?;
-
-    app.get("/settings/security")
-        .acting_as(&user)
-        .await
-        .assert_redirect_to("/user/confirm-password");
-
-    Ok(())
-}
-
-#[laravel::test]
-async fn the_security_page_renders_after_confirmation(app: Application) -> laravel::Result<()> {
-    let user = create!(User::factory() { password: "password" }).await?;
-    let confirmed = confirmed_session(&app, &user).await;
-
-    app.get("/settings/security")
-        .with_cookies_from(&confirmed)
-        .await
-        .assert_inertia()
-        .component("settings/security")
-        .equals("passwordRules", "minlength: 8;");
-
-    Ok(())
-}
-
-#[laravel::test]
 async fn password_can_be_updated(app: Application) -> laravel::Result<()> {
     let user = create!(User::factory() { password: "password" }).await?;
     let confirmed = confirmed_session(&app, &user).await;

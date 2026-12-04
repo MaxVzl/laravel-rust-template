@@ -3,7 +3,7 @@ use laravel::hash::Password;
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 
-use crate::http::handlers::auth::session;
+use crate::http::handlers::auth::{PASSWORD_RULES, session};
 use crate::models::User;
 
 #[laravel::input]
@@ -46,7 +46,7 @@ pub async fn store(passwords: Passwords<User>, Valid(form): Valid<ForgotPassword
 pub async fn edit(Params(token): Params<String>, Query(ResetLink { email }): Query<ResetLink>) -> Page {
     inertia::render(
         "auth/reset-password",
-        props! { token => token, email => email, passwordRules => "minlength: 8;" },
+        props! { token => token, email => email, passwordRules => PASSWORD_RULES },
     )
 }
 

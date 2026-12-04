@@ -86,3 +86,35 @@ async fn a_recent_confirmation_lets_the_user_through(app: Application) -> larave
 
     Ok(())
 }
+
+#[laravel::test]
+async fn a_confirmation_expires_after_three_hours(app: Application) -> laravel::Result<()> {
+    let user = create!(User::factory() { password: "password" }).await?;
+
+    let login = app
+        .post("/login")
+        .form([("email", user.email.as_str()), ("password", "password")])
+        .await;
+
+    let confirmed = app
+        .post("/user/confirm-password")
+        .with_cookies_from(&login)
+        .form([("password", "password")])
+        .await;
+
+    app.travel(10_799.seconds());
+
+    app.get("/settings/security")
+        .with_cookies_from(&confirmed)
+        .await
+        .assert_ok();
+
+    app.travel(2.seconds());
+
+    app.get("/settings/security")
+        .with_cookies_from(&confirmed)
+        .await
+        .assert_redirect_to("/user/confirm-password");
+
+    Ok(())
+}

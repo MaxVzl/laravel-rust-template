@@ -22,6 +22,7 @@ pub fn configure() -> ApplicationBuilder {
             ("QUEUE_CONNECTION", "sync"),
             ("SEARCH_ENGINE", "database"),
             ("SESSION_DRIVER", "memory"),
+            ("SESSION_LIFETIME", "1440"),
             ("SMS_SENDER", "log"),
             ("WORKFLOW_STORE", "memory"),
         ])

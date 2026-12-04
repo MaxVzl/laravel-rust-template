@@ -17,6 +17,12 @@ export default function VerifyEmail({ status }: { status?: string }) {
                 </div>
             )}
 
+            {status && status !== 'verification-link-sent' && (
+                <div className="mb-4 text-center text-sm font-medium text-red-600">
+                    {status}
+                </div>
+            )}
+
             <Form
                 action={routes.verification.send}
                 method="post"

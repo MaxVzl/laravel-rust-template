@@ -59,7 +59,7 @@ export default function TwoFactorChallenge() {
                 <Form
                     action={routes.twoFactor.challenge}
                     method="post"
-                    className="space-y-4"
+                    className="flex flex-col gap-4"
                     resetOnError
                     resetOnSuccess={!showRecoveryInput}
                 >
@@ -79,7 +79,7 @@ export default function TwoFactorChallenge() {
                                     />
                                 </>
                             ) : (
-                                <div className="flex flex-col items-center justify-center space-y-3 text-center">
+                                <div className="flex flex-col items-center justify-center gap-3 text-center">
                                     <div className="flex w-full items-center justify-center">
                                         <InputOTP
                                             name="code"
@@ -115,7 +115,7 @@ export default function TwoFactorChallenge() {
                                 Continue
                             </Button>
 
-                            <div className="text-center text-sm text-muted-foreground">
+                            <div className="text-center text-xs/relaxed text-muted-foreground">
                                 <span>or you can </span>
                                 <button
                                     type="button"

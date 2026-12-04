@@ -25,7 +25,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
             <Form
                 action={routes.verification.send}
                 method="post"
-                className="space-y-6 text-center"
+                className="flex flex-col items-center gap-6"
             >
                 {({ processing }) => (
                     <>
@@ -38,7 +38,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
                             href={routes.logout}
                             method="post"
                             as="button"
-                            className="mx-auto block text-sm"
+                            className="text-xs"
                         >
                             Log out
                         </TextLink>

@@ -1,6 +1,6 @@
 use app::models::User;
 use app::models::two_factor::{TEST_TWO_FACTOR_SECRET, current_code};
-use laravel::model::create;
+use laravel::model::{create, update};
 use laravel::testing::TestResponse;
 use laravel::testing::prelude::*;
 
@@ -194,6 +194,70 @@ async fn the_challenge_throttle_is_per_user_not_per_ip(app: Application) -> lara
         .await
         .assert_invalid(&["code"])
         .assert_guest();
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn invalid_codes_use_the_fortify_messages(app: Application) -> laravel::Result<()> {
+    let user = create!(User::factory().with_two_factor() { password: "password" }).await?;
+    let login = log_in(&app, &user, false).await;
+
+    challenge(&app, &login, "code", "000000")
+        .await
+        .assert_invalid_messages(&[("code", "The provided two factor authentication code was invalid.")]);
+
+    challenge(&app, &login, "recovery_code", "not-a-code")
+        .await
+        .assert_invalid_messages(&[("recovery_code", "The provided two factor recovery code was invalid.")]);
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn disabling_two_factor_cancels_a_pending_login(app: Application) -> laravel::Result<()> {
+    let mut user = create!(User::factory().with_two_factor() { password: "password" }).await?;
+    let login = log_in(&app, &user, false).await;
+
+    update!(user {
+        two_factor_secret: None,
+        two_factor_recovery_codes: None,
+        two_factor_confirmed_at: None
+    })
+    .await?;
+
+    app.get("/two-factor-challenge")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/login");
+
+    challenge(&app, &login, "code", "000000")
+        .await
+        .assert_redirect_to("/login")
+        .assert_guest();
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn the_challenge_redirects_to_the_intended_page(app: Application) -> laravel::Result<()> {
+    app.freeze_time();
+    let user = create!(User::factory().with_two_factor() { password: "password" }).await?;
+
+    let guest = app.get("/settings/profile").await;
+    guest.assert_redirect_to("/login");
+
+    let login = app
+        .post("/login")
+        .with_cookies_from(&guest)
+        .form([("email", user.email.as_str()), ("password", "password")])
+        .await;
+    login.assert_redirect_to("/two-factor-challenge");
+
+    challenge(&app, &login, "code", &current_code(TEST_TWO_FACTOR_SECRET))
+        .await
+        .assert_redirect_to("/settings/profile")
+        .assert_authenticated_as(&user);
 
     Ok(())
 }

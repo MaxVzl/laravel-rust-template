@@ -6,7 +6,7 @@ use laravel::prelude::*;
 use crate::http::handlers::auth::{
     email_verification, password_confirmation, password_reset, registration, session, two_factor_challenge,
 };
-use crate::http::handlers::settings::{password, profile, security, two_factor};
+use crate::http::handlers::settings::{passkeys, password, profile, security, two_factor};
 use crate::http::handlers::{dashboard, welcome};
 use crate::http::middleware::require_password;
 
@@ -79,6 +79,15 @@ pub fn routes(route: &mut Router) {
                 .middleware(require_password::require_password);
             route
                 .post("/user/two-factor-recovery-codes", two_factor::recovery_codes::store)
+                .middleware(require_password::require_password);
+            route
+                .get("/user/passkeys/options", passkeys::options::show)
+                .middleware(require_password::require_password);
+            route
+                .post("/user/passkeys", passkeys::store)
+                .middleware(require_password::require_password);
+            route
+                .delete("/user/passkeys/{passkey}", passkeys::destroy)
                 .middleware(require_password::require_password);
             route.inertia("/settings/appearance", "settings/appearance");
         });

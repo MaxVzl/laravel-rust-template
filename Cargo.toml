@@ -23,6 +23,10 @@ totp-rs = { version = "6", features = ["gen_secret", "otpauth"] }
 tracing = "0.1"
 uuid = { version = "1.29.3", features = ["v5"] }
 webauthn-rs = { version = "0.6", features = ["danger-allow-state-serialisation", "conditional-ui"] }
+webauthn-rs-proto = "0.6"
+
+[dev-dependencies]
+webauthn-authenticator-rs = { version = "0.6", features = ["softpasskey"] }
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]

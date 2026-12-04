@@ -4,6 +4,7 @@ use laravel::model::update;
 use laravel::prelude::*;
 use laravel::rate_limit::{self, Limit};
 use laravel::validation::{ValidRequest, invalid};
+use subtle::ConstantTimeEq;
 
 use crate::http::handlers::auth::session;
 use crate::http::handlers::dashboard;
@@ -53,7 +54,7 @@ pub async fn store(
     if let Some(recovery_code) = recovery_code {
         let mut codes = user.two_factor_recovery_codes.as_deref().cloned().unwrap_or_default();
 
-        let Some(position) = codes.iter().position(|stored| stored == recovery_code) else {
+        let Some(position) = matching_position(&codes, recovery_code) else {
             invalid!(recovery_code => "The provided two factor recovery code was invalid.");
         };
 
@@ -78,6 +79,19 @@ pub async fn store(
     session.forget("login.remember");
 
     Ok(Redirect::intended(dashboard::show, ()).into_response())
+}
+
+/// Compares every stored code so the time taken doesn't reveal which one matched.
+fn matching_position(codes: &[String], submitted: &str) -> Option<usize> {
+    let mut position = None;
+
+    for (index, stored) in codes.iter().enumerate() {
+        if bool::from(stored.as_bytes().ct_eq(submitted.as_bytes())) && position.is_none() {
+            position = Some(index);
+        }
+    }
+
+    position
 }
 
 async fn pending_user(session: &Session) -> laravel::Result<Option<User>> {

@@ -1326,6 +1326,7 @@ dependencies = [
  "qrcode",
  "serde",
  "serde_json",
+ "subtle",
  "thiserror",
  "tokio",
  "totp-rs",

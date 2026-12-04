@@ -6,7 +6,7 @@ import InputError from '@/components/input-error';
 import { textLinkClassName } from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { routes } from '@/routes';
 import type { Auth } from '@/types';
 
@@ -42,16 +42,14 @@ export default function Profile({
                     options={{
                         preserveScroll: true,
                     }}
-                    className="space-y-6"
                 >
                     {({ processing, errors }) => (
-                        <>
-                            <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                        <FieldGroup>
+                            <Field>
+                                <FieldLabel htmlFor="name">Name</FieldLabel>
 
                                 <Input
                                     id="name"
-                                    className="mt-1 block w-full"
                                     defaultValue={auth.user?.name}
                                     name="name"
                                     required
@@ -59,19 +57,17 @@ export default function Profile({
                                     placeholder="Full name"
                                 />
 
-                                <InputError
-                                    className="mt-2"
-                                    message={errors.name}
-                                />
-                            </div>
+                                <InputError message={errors.name} />
+                            </Field>
 
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                            <Field>
+                                <FieldLabel htmlFor="email">
+                                    Email address
+                                </FieldLabel>
 
                                 <Input
                                     id="email"
                                     type="email"
-                                    className="mt-1 block w-full"
                                     defaultValue={auth.user?.email}
                                     name="email"
                                     required
@@ -79,16 +75,13 @@ export default function Profile({
                                     placeholder="Email address"
                                 />
 
-                                <InputError
-                                    className="mt-2"
-                                    message={errors.email}
-                                />
-                            </div>
+                                <InputError message={errors.email} />
+                            </Field>
 
                             {mustVerifyEmail &&
                                 auth.user?.email_verified_at === null && (
                                     <div>
-                                        <p className="-mt-4 text-sm text-muted-foreground">
+                                        <p className="text-xs/relaxed text-muted-foreground">
                                             Your email address is unverified.{' '}
                                             <Link
                                                 href={routes.verification.send}
@@ -110,7 +103,7 @@ export default function Profile({
                                     </div>
                                 )}
 
-                            <div className="flex items-center gap-4">
+                            <div>
                                 <Button
                                     disabled={processing}
                                     data-test="update-profile-button"
@@ -118,7 +111,7 @@ export default function Profile({
                                     Save
                                 </Button>
                             </div>
-                        </>
+                        </FieldGroup>
                     )}
                 </Form>
             </div>

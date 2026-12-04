@@ -3,7 +3,9 @@ use laravel::http::middleware::PreventRequestForgery;
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::auth::{email_verification, password_confirmation, password_reset, registration, session};
+use crate::http::handlers::auth::{
+    email_verification, password_confirmation, password_reset, registration, session, two_factor_challenge,
+};
 use crate::http::handlers::settings::{password, profile, security, two_factor};
 use crate::http::handlers::{dashboard, welcome};
 use crate::http::middleware::require_password;
@@ -14,6 +16,8 @@ pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
         route.get("/login", session::create);
         route.post("/login", session::store);
+        route.get("/two-factor-challenge", two_factor_challenge::create);
+        route.post("/two-factor-challenge", two_factor_challenge::store);
         route.get("/register", registration::create);
         route.post("/register", registration::store);
         route.get("/forgot-password", password_reset::create);

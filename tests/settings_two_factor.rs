@@ -5,13 +5,22 @@ use laravel::testing::TestResponse;
 use laravel::testing::prelude::*;
 
 async fn confirmed_session(app: &Application, user: &User) -> TestResponse {
-    let login = app
+    app.freeze_time();
+    let mut session = app
         .post("/login")
         .form([("email", user.email.as_str()), ("password", "password")])
         .await;
 
+    if user.has_two_factor_enabled() {
+        session = app
+            .post("/two-factor-challenge")
+            .with_cookies_from(&session)
+            .form([("code", two_factor::current_code(TEST_TWO_FACTOR_SECRET))])
+            .await;
+    }
+
     app.post("/user/confirm-password")
-        .with_cookies_from(&login)
+        .with_cookies_from(&session)
         .form([("password", "password")])
         .await
 }

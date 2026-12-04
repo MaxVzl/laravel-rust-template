@@ -17,6 +17,7 @@ async fn confirmed_session(app: &Application, user: &User) -> TestResponse {
             .with_cookies_from(&session)
             .form([("code", two_factor::current_code(TEST_TWO_FACTOR_SECRET))])
             .await;
+        session.assert_authenticated_as(user);
     }
 
     app.post("/user/confirm-password")

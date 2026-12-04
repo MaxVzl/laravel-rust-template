@@ -5,6 +5,7 @@ use laravel::prelude::*;
 use laravel::rate_limit::{self, Limit};
 use laravel::validation::{ValidRequest, invalid};
 
+use crate::http::handlers::auth::session;
 use crate::http::handlers::dashboard;
 use crate::models::User;
 use crate::models::two_factor;
@@ -18,7 +19,7 @@ pub struct TwoFactorChallenge {
 
 pub async fn create(session: Session) -> laravel::Result<Response> {
     if pending_user(&session).await?.is_none() {
-        return Ok(Redirect::to("/login").into_response());
+        return Ok(Redirect::route(session::create, ()).into_response());
     }
 
     Ok(inertia::render("auth/two-factor-challenge", props! {}).into_response())
@@ -30,14 +31,14 @@ pub async fn store(
     challenge: ValidRequest<TwoFactorChallenge>,
 ) -> laravel::Result<Response> {
     let Some(mut user) = pending_user(&session).await? else {
-        return Ok(Redirect::to("/login").into_response());
+        return Ok(Redirect::route(session::create, ()).into_response());
     };
 
     let recovery_code = challenge.recovery_code.as_deref().filter(|code| !code.is_empty());
     let code = challenge.code.as_deref().filter(|code| !code.is_empty());
 
     let limit = Limit::per_minute(5);
-    let key = format!("two-factor:{}|{}", user.id, challenge.request().ip());
+    let key = format!("two-factor:{}", user.id);
 
     if let Err(throttled) = rate_limit::check(&key, limit).await? {
         let seconds = throttled.retry_after().as_secs().max(1);
@@ -82,9 +83,15 @@ pub async fn store(
 }
 
 async fn pending_user(session: &Session) -> laravel::Result<Option<User>> {
-    let Some(id) = session.get::<u64>("login.id") else {
-        return Ok(None);
+    let user = match session.get::<u64>("login.id") {
+        Some(id) => User::find(id).await?.filter(User::has_two_factor_enabled),
+        None => None,
     };
 
-    Ok(User::find(id).await?.filter(User::has_two_factor_enabled))
+    if user.is_none() {
+        session.forget("login.id");
+        session.forget("login.remember");
+    }
+
+    Ok(user)
 }

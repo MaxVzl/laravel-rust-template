@@ -172,3 +172,28 @@ async fn remember_is_carried_through_the_challenge(app: Application) -> laravel:
 
     Ok(())
 }
+
+#[laravel::test]
+async fn the_challenge_throttle_is_per_user_not_per_ip(app: Application) -> laravel::Result<()> {
+    app.freeze_time();
+    let user = create!(User::factory().with_two_factor() { password: "password" }).await?;
+    let login = log_in(&app, &user, false).await;
+
+    for _ in 0..5 {
+        challenge(&app, &login, "code", "000000")
+            .await
+            .assert_invalid(&["code"]);
+    }
+
+    let login = log_in(&app, &user, false).await;
+
+    app.post("/two-factor-challenge")
+        .with_ip([203, 0, 113, 7])
+        .with_cookies_from(&login)
+        .form([("code", current_code(TEST_TWO_FACTOR_SECRET))])
+        .await
+        .assert_invalid(&["code"])
+        .assert_guest();
+
+    Ok(())
+}

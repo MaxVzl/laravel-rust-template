@@ -45,6 +45,7 @@ pub async fn store(auth: Auth<User>, session: Session, login: ValidRequest<Login
     rate_limit::clear(&key).await?;
 
     if user.has_two_factor_enabled() {
+        session.regenerate()?;
         session.put("login.id", user.id);
         session.put("login.remember", login.remember);
 

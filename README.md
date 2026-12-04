@@ -17,6 +17,23 @@ Laravel for Rust is a full-stack web framework built for ambitious applications.
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## What's included
+
+This application ships with the equivalent of Laravel's React starter kit, built on Inertia, React and Tailwind:
+
+- Registration, login, logout and password reset.
+- Email verification.
+- Password confirmation for sensitive pages.
+- A dashboard behind authentication.
+- Profile, security (password) and appearance settings, including account deletion.
+
+Two-factor authentication and passkeys are not included yet.
+
+After running `laravel migrate` and `laravel db:seed`, you can sign in with the seeded test account:
+
+- Email: `test@example.com`
+- Password: `password`
+
 ## Learning Laravel
 
 Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).

@@ -1,6 +1,6 @@
 use laravel::auth::{Auth, Authenticated, EmailVerification};
 use laravel::hash::Password;
-use laravel::inertia::{self, Page, props};
+use laravel::inertia::{self, Inertia, Page, props};
 use laravel::model::update;
 use laravel::prelude::*;
 use serde_json::json;
@@ -52,11 +52,14 @@ pub async fn update(
 
 pub async fn destroy(
     auth: Auth<User>,
+    inertia: Inertia,
     Authenticated(user): Authenticated<User>,
     _form: Valid<DeleteAccount>,
 ) -> laravel::Result<Redirect> {
     auth.logout().await?;
     user.delete().await?;
+
+    inertia.clear_history();
 
     Ok(Redirect::to("/"))
 }

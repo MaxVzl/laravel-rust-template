@@ -14,7 +14,7 @@ use crate::http::handlers::dashboard;
 /// Client-side hint shared by every form that sets a new password.
 pub const PASSWORD_RULES: &str = "minlength: 8;";
 
-const UNVERIFIED_PASSKEY: &str = "The passkey could not be verified.";
+pub(crate) const UNVERIFIED_PASSKEY: &str = "The passkey could not be verified.";
 
 /// Where `Redirect::intended` would send the user, for clients that navigate on their own.
 fn intended_url(session: &Session) -> laravel::Result<String> {

@@ -1,5 +1,3 @@
-use laravel::prelude::Dates;
-use laravel::time::Timestamp;
 use webauthn_rs::Webauthn;
 use webauthn_rs::prelude::{Url, Uuid, WebauthnBuilder};
 
@@ -24,8 +22,4 @@ pub fn webauthn() -> laravel::Result<Webauthn> {
 /// The stable, opaque identifier an authenticator stores for a user.
 pub fn user_handle(user_id: u64) -> Uuid {
     Uuid::new_v5(&USER_HANDLE_NAMESPACE, user_id.to_string().as_bytes())
-}
-
-pub fn human_diff(at: Timestamp) -> String {
-    at.for_humans()
 }

@@ -45,8 +45,12 @@ pub async fn store(
         invalid!(credential => UNVERIFIED_PASSKEY);
     };
 
-    let Ok(response) = serde_json::from_value::<PublicKeyCredential>(input.credential) else {
-        invalid!(credential => UNVERIFIED_PASSKEY);
+    let response = match serde_json::from_value::<PublicKeyCredential>(input.credential) {
+        Ok(response) => response,
+        Err(error) => {
+            tracing::debug!(%error, "passkey verification failed");
+            invalid!(credential => UNVERIFIED_PASSKEY);
+        }
     };
 
     // The state only allows the user's credentials; scoping the lookup refuses anyone else's too.
@@ -59,8 +63,12 @@ pub async fn store(
         invalid!(credential => UNVERIFIED_PASSKEY);
     };
 
-    let Ok(result) = webauthn()?.finish_passkey_authentication(&response, &state) else {
-        invalid!(credential => UNVERIFIED_PASSKEY);
+    let result = match webauthn()?.finish_passkey_authentication(&response, &state) {
+        Ok(result) => result,
+        Err(error) => {
+            tracing::debug!(%error, "passkey verification failed");
+            invalid!(credential => UNVERIFIED_PASSKEY);
+        }
     };
 
     passkey.record_use(&result).await?;

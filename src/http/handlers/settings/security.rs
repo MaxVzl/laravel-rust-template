@@ -1,10 +1,10 @@
 use laravel::auth::Authenticated;
 use laravel::inertia::{self, Page, props};
+use laravel::prelude::Dates;
 use serde_json::json;
 
 use crate::http::handlers::auth::PASSWORD_RULES;
 use crate::models::{Passkey, User};
-use crate::webauthn::human_diff;
 
 pub async fn edit(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
     let passkeys = user
@@ -18,8 +18,8 @@ pub async fn edit(Authenticated(user): Authenticated<User>) -> laravel::Result<P
                 "id": passkey.id,
                 "name": passkey.name,
                 "authenticator": null,
-                "created_at_diff": human_diff(passkey.created_at),
-                "last_used_at_diff": passkey.last_used_at.map(human_diff),
+                "created_at_diff": passkey.created_at.for_humans(),
+                "last_used_at_diff": passkey.last_used_at.map(|at| at.for_humans()),
             })
         })
         .collect::<Vec<_>>();

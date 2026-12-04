@@ -7,12 +7,11 @@ use laravel::validation::invalid;
 use serde_json::{Value, json};
 use webauthn_rs::prelude::{PasskeyRegistration, RegisterPublicKeyCredential};
 
+use crate::http::handlers::auth::UNVERIFIED_PASSKEY;
 use crate::models::{Credential, Passkey, User};
 use crate::webauthn::webauthn;
 
 const REGISTRATION: &str = "passkeys.registration";
-
-const UNVERIFIED: &str = "The passkey could not be verified.";
 
 #[laravel::input]
 #[validate(authenticated)]
@@ -29,15 +28,23 @@ pub async fn store(
     Valid(input): Valid<StorePasskey>,
 ) -> laravel::Result<Json<Value>> {
     let Some(state) = session.pull::<PasskeyRegistration>(REGISTRATION) else {
-        invalid!(credential => UNVERIFIED);
+        invalid!(credential => UNVERIFIED_PASSKEY);
     };
 
     let webauthn = webauthn()?;
     let registered = serde_json::from_value::<RegisterPublicKeyCredential>(input.credential)
-        .ok()
-        .and_then(|response| webauthn.finish_passkey_registration(&response, &state).ok());
-    let Some(registered) = registered else {
-        invalid!(credential => UNVERIFIED);
+        .map_err(|error| error.to_string())
+        .and_then(|response| {
+            webauthn
+                .finish_passkey_registration(&response, &state)
+                .map_err(|error| error.to_string())
+        });
+    let registered = match registered {
+        Ok(registered) => registered,
+        Err(error) => {
+            tracing::debug!(%error, "passkey verification failed");
+            invalid!(credential => UNVERIFIED_PASSKEY);
+        }
     };
 
     let credential = Credential(registered);
@@ -46,7 +53,7 @@ pub async fn store(
         .exists()
         .await?
     {
-        invalid!(credential => UNVERIFIED);
+        invalid!(credential => UNVERIFIED_PASSKEY);
     }
 
     create!(user.passkeys() {

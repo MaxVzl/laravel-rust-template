@@ -51,11 +51,19 @@ async fn verify(
     state: DiscoverableAuthentication,
 ) -> laravel::Result<Option<(User, Passkey, AuthenticationResult)>> {
     let webauthn = webauthn()?;
-    let Ok(response) = serde_json::from_value::<PublicKeyCredential>(credential) else {
-        return Ok(None);
+    let response = match serde_json::from_value::<PublicKeyCredential>(credential) {
+        Ok(response) => response,
+        Err(error) => {
+            tracing::debug!(%error, "passkey verification failed");
+            return Ok(None);
+        }
     };
-    let Ok((handle, credential_id)) = webauthn.identify_discoverable_authentication(&response) else {
-        return Ok(None);
+    let (handle, credential_id) = match webauthn.identify_discoverable_authentication(&response) {
+        Ok(identified) => identified,
+        Err(error) => {
+            tracing::debug!(%error, "passkey verification failed");
+            return Ok(None);
+        }
     };
 
     let passkey = Passkey::first_where(Passkey::credential_id.eq(Credential::encode_id(credential_id))).await?;
@@ -64,8 +72,12 @@ async fn verify(
         return Ok(None);
     };
 
-    let Ok(result) = webauthn.finish_discoverable_authentication_v2(&response, state, &passkey.credential.0) else {
-        return Ok(None);
+    let result = match webauthn.finish_discoverable_authentication_v2(&response, state, &passkey.credential.0) {
+        Ok(result) => result,
+        Err(error) => {
+            tracing::debug!(%error, "passkey verification failed");
+            return Ok(None);
+        }
     };
 
     Ok(User::find(passkey.user_id).await?.map(|user| (user, passkey, result)))

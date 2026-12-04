@@ -1,25 +1,13 @@
 use laravel::db;
 use laravel::testing::prelude::*;
-use laravel::time::Timestamp;
 
 use app::models::{Passkey, User};
-use app::webauthn::{human_diff, user_handle};
+use app::webauthn::user_handle;
 
 #[laravel::test]
 async fn user_handles_are_stable_uuids(_app: Application) {
     assert_eq!(user_handle(1), user_handle(1));
     assert_ne!(user_handle(1), user_handle(2));
-}
-
-#[laravel::test]
-async fn human_diff_formats_relative_times(app: Application) {
-    app.freeze_time();
-    let now: Timestamp = laravel::now().into();
-
-    assert_eq!(human_diff(now), "just now");
-    assert_eq!(human_diff(now.minus(5.minutes())), "5 minutes ago");
-    assert_eq!(human_diff(now.minus(2.hours())), "2 hours ago");
-    assert_eq!(human_diff(now.minus(3.days())), "3 days ago");
 }
 
 #[laravel::test]

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import laravel from '../../images/laravel.svg';
 import sky from '../../images/sky.webp';
+import { Button } from '@/components/ui/button';
 import { routes } from '@/routes';
 
 interface Props {
@@ -13,8 +14,6 @@ const docs = 'https://laravel.com/rust/docs';
 
 export default function Welcome({ laravelVersion }: Props) {
     const { auth } = usePage().props;
-    const link =
-        'inline-block rounded-sm border px-5 py-1.5 text-sm leading-normal text-[#1b1b18] transition hover:border-[#19140035]';
 
     return (
         <>
@@ -24,26 +23,29 @@ export default function Welcome({ laravelVersion }: Props) {
                 <header className="absolute inset-x-0 top-0 z-10 flex justify-end p-6">
                     <nav className="flex items-center gap-4">
                         {auth.user ? (
-                            <Link
-                                href={routes.dashboard}
-                                className={`${link} border-[#19140035]`}
+                            <Button
+                                variant="outline"
+                                nativeButton={false}
+                                render={<Link href={routes.dashboard} />}
                             >
                                 Dashboard
-                            </Link>
+                            </Button>
                         ) : (
                             <>
-                                <Link
-                                    href={routes.login}
-                                    className={`${link} border-transparent hover:border-[#19140035]`}
+                                <Button
+                                    variant="ghost"
+                                    nativeButton={false}
+                                    render={<Link href={routes.login} />}
                                 >
                                     Log in
-                                </Link>
-                                <Link
-                                    href={routes.register}
-                                    className={`${link} border-[#19140035]`}
+                                </Button>
+                                <Button
+                                    variant="outline"
+                                    nativeButton={false}
+                                    render={<Link href={routes.register} />}
                                 >
                                     Register
-                                </Link>
+                                </Button>
                             </>
                         )}
                     </nav>

@@ -1,15 +1,38 @@
 import { Form, Head } from '@inertiajs/react';
 import InputError from '@/components/input-error';
+import PasskeyVerify from '@/components/passkey-verify';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { routes } from '@/routes';
 
-export default function ConfirmPassword() {
+type Props = {
+    hasPasskeys: boolean;
+};
+
+export default function ConfirmPassword({ hasPasskeys }: Props) {
     return (
         <>
             <Head title="Confirm password" />
+
+            {hasPasskeys && (
+                <PasskeyVerify
+                    routes={{
+                        options: {
+                            url: routes.passkeys.confirmOptions,
+                            method: 'get',
+                        },
+                        submit: {
+                            url: routes.passkeys.confirm,
+                            method: 'post',
+                        },
+                    }}
+                    label="Confirm with passkey"
+                    loadingLabel="Confirming..."
+                    separator="Or confirm with password"
+                />
+            )}
 
             <Form
                 action={routes.confirmPassword}

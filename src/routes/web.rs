@@ -4,6 +4,7 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
 use crate::http::handlers::auth::{email_verification, password_reset, registration, session};
+use crate::http::handlers::settings::profile;
 use crate::http::handlers::{dashboard, welcome};
 
 pub fn routes(route: &mut Router) {
@@ -24,6 +25,9 @@ pub fn routes(route: &mut Router) {
 
     route.middleware(Authenticate).group(|route| {
         route.post("/logout", session::destroy);
+        route.redirect("/settings", "/settings/profile");
+        route.get("/settings/profile", profile::edit);
+        route.patch("/settings/profile", profile::update);
         route.get("/verify-email", email_verification::show);
         route
             .post("/email/verification-notification", email_verification::store)
@@ -38,6 +42,7 @@ pub fn routes(route: &mut Router) {
         .middleware(RequireVerifiedEmail)
         .group(|route| {
             route.get("/dashboard", dashboard::show);
+            route.delete("/settings/profile", profile::destroy);
         });
 
     route

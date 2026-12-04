@@ -4,7 +4,7 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
 use crate::http::handlers::auth::{email_verification, password_confirmation, password_reset, registration, session};
-use crate::http::handlers::settings::{password, profile, security};
+use crate::http::handlers::settings::{password, profile, security, two_factor};
 use crate::http::handlers::{dashboard, welcome};
 use crate::http::middleware::require_password;
 
@@ -52,6 +52,30 @@ pub fn routes(route: &mut Router) {
             route
                 .put("/settings/password", password::update)
                 .middleware(Throttle::per_minute(6).bucket("password-update"));
+            route
+                .post("/user/two-factor-authentication", two_factor::authentication::store)
+                .middleware(require_password::require_password);
+            route
+                .delete("/user/two-factor-authentication", two_factor::authentication::destroy)
+                .middleware(require_password::require_password);
+            route
+                .post(
+                    "/user/confirmed-two-factor-authentication",
+                    two_factor::confirmation::store,
+                )
+                .middleware(require_password::require_password);
+            route
+                .get("/user/two-factor-qr-code", two_factor::qr_code::show)
+                .middleware(require_password::require_password);
+            route
+                .get("/user/two-factor-secret-key", two_factor::secret_key::show)
+                .middleware(require_password::require_password);
+            route
+                .get("/user/two-factor-recovery-codes", two_factor::recovery_codes::index)
+                .middleware(require_password::require_password);
+            route
+                .post("/user/two-factor-recovery-codes", two_factor::recovery_codes::store)
+                .middleware(require_password::require_password);
             route.inertia("/settings/appearance", "settings/appearance");
         });
 

@@ -41,7 +41,7 @@ export function NavUser() {
                         <CaretUpDownIcon className="ml-auto size-4" />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
-                        className="w-(--anchor-width) min-w-56 rounded-lg"
+                        className="w-(--anchor-width) min-w-56"
                         align="end"
                         side={
                             isMobile

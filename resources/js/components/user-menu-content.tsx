@@ -27,7 +27,7 @@ export function UserMenuContent({ user }: Props) {
         <>
             <DropdownMenuGroup>
                 <DropdownMenuLabel className="p-0 font-normal">
-                    <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                    <div className="flex items-center gap-2 px-1 py-1.5 text-left">
                         <UserInfo user={user} showEmail={true} />
                     </div>
                 </DropdownMenuLabel>
@@ -37,14 +37,14 @@ export function UserMenuContent({ user }: Props) {
                 <DropdownMenuItem
                     render={
                         <Link
-                            className="block w-full cursor-pointer"
+                            className="cursor-pointer"
                             href={routes.profile}
                             prefetch
                             onClick={cleanup}
                         />
                     }
                 >
-                    <GearIcon className="mr-2" />
+                    <GearIcon />
                     Settings
                 </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -53,7 +53,7 @@ export function UserMenuContent({ user }: Props) {
                 nativeButton
                 render={
                     <Link
-                        className="block w-full cursor-pointer"
+                        className="w-full cursor-pointer"
                         href={routes.logout}
                         method="post"
                         as="button"
@@ -62,7 +62,7 @@ export function UserMenuContent({ user }: Props) {
                     />
                 }
             >
-                <SignOutIcon className="mr-2" />
+                <SignOutIcon />
                 Log out
             </DropdownMenuItem>
         </>

@@ -17,13 +17,13 @@ export default function AuthSimpleLayout({
                             href={routes.home}
                             className="flex flex-col items-center gap-2 font-medium"
                         >
-                            <div className="mb-1 flex h-9 w-9 items-center justify-center">
+                            <div className="mb-1 flex size-9 items-center justify-center">
                                 <AppLogoIcon className="size-9 fill-current text-foreground" />
                             </div>
                             <span className="sr-only">{title}</span>
                         </Link>
 
-                        <div className="space-y-2 text-center">
+                        <div className="flex flex-col gap-2 text-center">
                             <h1 className="font-heading text-xl font-medium">
                                 {title}
                             </h1>

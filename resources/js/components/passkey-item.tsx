@@ -19,6 +19,7 @@ import {
     ItemMedia,
     ItemTitle,
 } from '@/components/ui/item';
+import { Spinner } from '@/components/ui/spinner';
 import type { Passkey } from '@/types/auth';
 
 type Props = {
@@ -62,13 +63,7 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
             <ItemActions>
                 <Dialog>
                     <DialogTrigger
-                        render={
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                            />
-                        }
+                        render={<Button variant="destructive" size="icon-sm" />}
                     >
                         <TrashIcon />
                         <span className="sr-only">Remove</span>
@@ -80,10 +75,8 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                             passkey? You will no longer be able to use it to
                             sign in.
                         </DialogDescription>
-                        <DialogFooter className="gap-2">
-                            <DialogClose
-                                render={<Button variant="secondary" />}
-                            >
+                        <DialogFooter>
+                            <DialogClose render={<Button variant="outline" />}>
                                 Cancel
                             </DialogClose>
                             <Button
@@ -91,7 +84,10 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                                 onClick={handleDelete}
                                 disabled={isDeleting}
                             >
-                                {isDeleting ? 'Removing...' : 'Remove passkey'}
+                                {isDeleting && (
+                                    <Spinner data-icon="inline-start" />
+                                )}
+                                Remove passkey
                             </Button>
                         </DialogFooter>
                     </DialogContent>

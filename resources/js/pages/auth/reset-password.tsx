@@ -26,9 +26,10 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
             >
                 {({ processing, errors }) => (
                     <FieldGroup>
-                        <Field>
+                        <Field data-invalid={!!errors.email}>
                             <FieldLabel htmlFor="email">Email</FieldLabel>
                             <Input
+                                aria-invalid={!!errors.email}
                                 id="email"
                                 type="email"
                                 name="email"
@@ -39,9 +40,10 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                             <InputError message={errors.email} />
                         </Field>
 
-                        <Field>
+                        <Field data-invalid={!!errors.password}>
                             <FieldLabel htmlFor="password">Password</FieldLabel>
                             <PasswordInput
+                                aria-invalid={!!errors.password}
                                 id="password"
                                 name="password"
                                 autoComplete="new-password"
@@ -52,11 +54,12 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                             <InputError message={errors.password} />
                         </Field>
 
-                        <Field>
+                        <Field data-invalid={!!errors.password_confirmation}>
                             <FieldLabel htmlFor="password_confirmation">
                                 Confirm password
                             </FieldLabel>
                             <PasswordInput
+                                aria-invalid={!!errors.password_confirmation}
                                 id="password_confirmation"
                                 name="password_confirmation"
                                 autoComplete="new-password"

@@ -41,9 +41,10 @@ export default function ConfirmPassword({ hasPasskeys }: Props) {
             >
                 {({ processing, errors }) => (
                     <FieldGroup>
-                        <Field>
+                        <Field data-invalid={!!errors.password}>
                             <FieldLabel htmlFor="password">Password</FieldLabel>
                             <PasswordInput
+                                aria-invalid={!!errors.password}
                                 id="password"
                                 name="password"
                                 placeholder="Password"

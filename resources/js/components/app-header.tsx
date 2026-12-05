@@ -1,7 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
     BookOpenIcon,
-    FolderIcon,
+    GitBranchIcon,
     SquaresFourIcon,
     ListIcon,
     MagnifyingGlassIcon,
@@ -57,7 +57,7 @@ const rightNavItems: NavItem[] = [
     {
         title: 'Repository',
         href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderIcon,
+        icon: GitBranchIcon,
     },
     {
         title: 'Documentation',
@@ -90,7 +90,8 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                     />
                                 }
                             >
-                                <ListIcon className="h-5 w-5" />
+                                <ListIcon />
+                                <span className="sr-only">Open navigation</span>
                             </SheetTrigger>
                             <SheetContent
                                 side="left"
@@ -100,36 +101,36 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                     Navigation menu
                                 </SheetTitle>
                                 <SheetHeader className="flex justify-start text-left">
-                                    <AppLogoIcon className="h-6 w-6 fill-current text-foreground" />
+                                    <AppLogoIcon className="size-6 fill-current text-foreground" />
                                 </SheetHeader>
-                                <div className="flex h-full flex-1 flex-col space-y-4 p-4">
+                                <div className="flex h-full flex-1 flex-col p-4">
                                     <div className="flex h-full flex-col justify-between text-xs">
-                                        <div className="flex flex-col space-y-4">
+                                        <div className="flex flex-col gap-4">
                                             {mainNavItems.map((item) => (
                                                 <Link
                                                     key={item.title}
                                                     href={item.href}
-                                                    className="flex items-center space-x-2 font-medium"
+                                                    className="flex items-center gap-2 font-medium"
                                                 >
                                                     {item.icon && (
-                                                        <item.icon className="h-5 w-5" />
+                                                        <item.icon className="size-5" />
                                                     )}
                                                     <span>{item.title}</span>
                                                 </Link>
                                             ))}
                                         </div>
 
-                                        <div className="flex flex-col space-y-4">
+                                        <div className="flex flex-col gap-4">
                                             {rightNavItems.map((item) => (
                                                 <a
                                                     key={item.title}
                                                     href={toUrl(item.href)}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center space-x-2 font-medium"
+                                                    className="flex items-center gap-2 font-medium"
                                                 >
                                                     {item.icon && (
-                                                        <item.icon className="h-5 w-5" />
+                                                        <item.icon className="size-5" />
                                                     )}
                                                     <span>{item.title}</span>
                                                 </a>
@@ -144,15 +145,15 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                     <Link
                         href={routes.dashboard}
                         prefetch
-                        className="flex items-center space-x-2"
+                        className="flex items-center gap-2"
                     >
                         <AppLogo />
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <div className="ml-6 hidden h-full items-center space-x-6 lg:flex">
+                    <div className="ml-6 hidden h-full items-center gap-6 lg:flex">
                         <NavigationMenu className="flex h-full items-stretch">
-                            <NavigationMenuList className="flex h-full items-stretch space-x-2">
+                            <NavigationMenuList className="flex h-full items-stretch gap-2">
                                 {mainNavItems.map((item, index) => (
                                     <NavigationMenuItem
                                         key={index}
@@ -166,11 +167,11 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                                     item.href,
                                                     activeItemStyles,
                                                 ),
-                                                'h-9 cursor-pointer px-3',
+                                                'cursor-pointer gap-2 px-3',
                                             )}
                                         >
                                             {item.icon && (
-                                                <item.icon className="mr-2 h-4 w-4" />
+                                                <item.icon className="size-4" />
                                             )}
                                             {item.title}
                                         </Link>
@@ -183,14 +184,11 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                         </NavigationMenu>
                     </div>
 
-                    <div className="ml-auto flex items-center space-x-2">
-                        <div className="relative flex items-center space-x-1">
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                className="group h-9 w-9 cursor-pointer"
-                            >
-                                <MagnifyingGlassIcon className="!size-5 opacity-80 group-hover:opacity-100" />
+                    <div className="ml-auto flex items-center gap-2">
+                        <div className="flex items-center gap-1">
+                            <Button variant="ghost" size="icon">
+                                <MagnifyingGlassIcon />
+                                <span className="sr-only">Search</span>
                             </Button>
                             <div className="ml-1 hidden gap-1 lg:flex">
                                 {rightNavItems.map((item) => (
@@ -200,7 +198,6 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="group"
                                                     nativeButton={false}
                                                     render={
                                                         <a
@@ -217,9 +214,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                             <span className="sr-only">
                                                 {item.title}
                                             </span>
-                                            {item.icon && (
-                                                <item.icon className="size-5 opacity-80 group-hover:opacity-100" />
-                                            )}
+                                            {item.icon && <item.icon />}
                                         </TooltipTrigger>
                                         <TooltipContent>
                                             <p>{item.title}</p>

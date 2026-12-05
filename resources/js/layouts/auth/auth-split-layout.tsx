@@ -15,17 +15,17 @@ export default function AuthSplitLayout({
             <div className="relative hidden h-full flex-col border-r bg-muted p-10 text-foreground lg:flex">
                 <Link
                     href={routes.home}
-                    className="relative z-20 flex items-center text-lg font-medium"
+                    className="flex items-center text-lg font-medium"
                 >
                     <AppLogoIcon className="mr-2 size-8 fill-current" />
                     {name}
                 </Link>
             </div>
             <div className="w-full lg:p-8">
-                <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
+                <div className="mx-auto flex w-full flex-col justify-center gap-6 sm:w-[350px]">
                     <Link
                         href={routes.home}
-                        className="relative z-20 flex items-center justify-center lg:hidden"
+                        className="flex items-center justify-center lg:hidden"
                     >
                         <AppLogoIcon className="h-10 fill-current text-foreground sm:h-12" />
                     </Link>

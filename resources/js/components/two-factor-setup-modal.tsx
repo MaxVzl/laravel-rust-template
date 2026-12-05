@@ -1,6 +1,6 @@
 import { Form } from '@inertiajs/react';
-import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { CheckIcon, CopyIcon, ScanIcon } from '@phosphor-icons/react';
+import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AlertError from '@/components/alert-error';
 import InputError from '@/components/input-error';
@@ -12,13 +12,19 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { Field, FieldSeparator } from '@/components/ui/field';
+import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupButton,
+    InputGroupInput,
+} from '@/components/ui/input-group';
 import {
     InputOTP,
     InputOTPGroup,
     InputOTPSlot,
 } from '@/components/ui/input-otp';
 import { Spinner } from '@/components/ui/spinner';
-import { useAppearance } from '@/hooks/use-appearance';
 import { useClipboard } from '@/hooks/use-clipboard';
 import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
 import { routes } from '@/routes';
@@ -43,7 +49,7 @@ function GridScanIcon() {
                         />
                     ))}
                 </div>
-                <ScanIcon className="relative z-20 size-6 text-foreground" />
+                <ScanIcon className="relative size-6 text-foreground" />
             </div>
         </div>
     );
@@ -62,7 +68,6 @@ function TwoFactorSetupStep({
     onNextStep: () => void;
     errors: string[];
 }) {
-    const { resolvedAppearance } = useAppearance();
     const [copiedText, copy] = useClipboard();
     const IconComponent = copiedText === manualSetupKey ? CheckIcon : CopyIcon;
 
@@ -72,66 +77,49 @@ function TwoFactorSetupStep({
                 <AlertError errors={errors} />
             ) : (
                 <>
-                    <div className="mx-auto flex max-w-md overflow-hidden">
-                        <div className="mx-auto aspect-square w-64 border">
-                            <div className="z-10 flex h-full w-full items-center justify-center p-5">
-                                {qrCodeSvg ? (
-                                    <div
-                                        className="aspect-square w-full bg-white p-2 [&_svg]:size-full"
-                                        dangerouslySetInnerHTML={{
-                                            __html: qrCodeSvg,
-                                        }}
-                                        style={{
-                                            filter:
-                                                resolvedAppearance === 'dark'
-                                                    ? 'invert(1) brightness(1.5)'
-                                                    : undefined,
-                                        }}
-                                    />
-                                ) : (
-                                    <Spinner />
-                                )}
-                            </div>
+                    <div className="mx-auto flex aspect-square w-64 items-center justify-center border p-5">
+                        {qrCodeSvg ? (
+                            <div
+                                className="aspect-square w-full bg-white p-2 [&_svg]:size-full"
+                                dangerouslySetInnerHTML={{
+                                    __html: qrCodeSvg,
+                                }}
+                            />
+                        ) : (
+                            <Spinner />
+                        )}
+                    </div>
+
+                    <Button className="w-full" onClick={onNextStep}>
+                        {buttonText}
+                    </Button>
+
+                    <FieldSeparator className="w-full *:data-[slot=field-separator-content]:bg-popover">
+                        or, enter the code manually
+                    </FieldSeparator>
+
+                    {manualSetupKey ? (
+                        <InputGroup>
+                            <InputGroupInput
+                                readOnly
+                                value={manualSetupKey}
+                                aria-label="Setup key"
+                            />
+                            <InputGroupAddon align="inline-end">
+                                <InputGroupButton
+                                    size="icon-xs"
+                                    onClick={() => copy(manualSetupKey)}
+                                    aria-label="Copy setup key"
+                                >
+                                    <IconComponent />
+                                </InputGroupButton>
+                            </InputGroupAddon>
+                        </InputGroup>
+                    ) : (
+                        <div className="flex h-8 w-full items-center justify-center border bg-muted">
+                            <Spinner />
                         </div>
-                    </div>
-
-                    <div className="flex w-full space-x-5">
-                        <Button className="w-full" onClick={onNextStep}>
-                            {buttonText}
-                        </Button>
-                    </div>
-
-                    <div className="relative flex w-full items-center justify-center">
-                        <div className="absolute inset-0 top-1/2 h-px w-full bg-border" />
-                        <span className="relative bg-popover px-2 py-1 text-xs text-muted-foreground">
-                            or, enter the code manually
-                        </span>
-                    </div>
-
-                    <div className="flex w-full space-x-2">
-                        <div className="flex w-full items-stretch overflow-hidden border">
-                            {!manualSetupKey ? (
-                                <div className="flex h-full w-full items-center justify-center bg-muted p-3">
-                                    <Spinner />
-                                </div>
-                            ) : (
-                                <>
-                                    <input
-                                        type="text"
-                                        readOnly
-                                        value={manualSetupKey}
-                                        className="h-full w-full bg-background p-3 text-xs text-foreground outline-none"
-                                    />
-                                    <button
-                                        onClick={() => copy(manualSetupKey)}
-                                        className="border-l px-3 hover:bg-muted"
-                                    >
-                                        <IconComponent className="w-4" />
-                                    </button>
-                                </>
-                            )}
-                        </div>
-                    </div>
+                    )}
                 </>
             )}
         </>
@@ -173,10 +161,14 @@ function TwoFactorVerificationStep({
                 <>
                     <div
                         ref={pinInputContainerRef}
-                        className="relative w-full space-y-3"
+                        className="flex w-full flex-col gap-3"
                     >
-                        <div className="flex w-full flex-col items-center space-y-3 py-2">
+                        <Field
+                            data-invalid={!!errors?.code}
+                            className="items-center py-2"
+                        >
                             <InputOTP
+                                aria-invalid={!!errors?.code}
                                 id="otp"
                                 name="code"
                                 maxLength={OTP_MAX_LENGTH}
@@ -190,6 +182,7 @@ function TwoFactorVerificationStep({
                                         { length: OTP_MAX_LENGTH },
                                         (_, index) => (
                                             <InputOTPSlot
+                                                aria-invalid={!!errors?.code}
                                                 key={index}
                                                 index={index}
                                             />
@@ -198,9 +191,9 @@ function TwoFactorVerificationStep({
                                 </InputOTPGroup>
                             </InputOTP>
                             <InputError message={errors?.code} />
-                        </div>
+                        </Field>
 
-                        <div className="flex w-full space-x-5">
+                        <div className="flex w-full gap-5">
                             <Button
                                 type="button"
                                 variant="outline"
@@ -331,7 +324,7 @@ export default function TwoFactorSetupModal({
                     </DialogDescription>
                 </DialogHeader>
 
-                <div className="flex flex-col items-center space-y-5">
+                <div className="flex flex-col items-center gap-5">
                     {showVerificationStep ? (
                         <TwoFactorVerificationStep
                             onClose={handleClose}

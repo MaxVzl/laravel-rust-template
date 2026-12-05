@@ -24,11 +24,12 @@ export default function ForgotPassword({ status }: { status?: string }) {
                 <Form action={routes.password.email} method="post">
                     {({ processing, errors }) => (
                         <FieldGroup>
-                            <Field>
+                            <Field data-invalid={!!errors.email}>
                                 <FieldLabel htmlFor="email">
                                     Email address
                                 </FieldLabel>
                                 <Input
+                                    aria-invalid={!!errors.email}
                                     id="email"
                                     type="email"
                                     name="email"

@@ -65,8 +65,9 @@ export default function TwoFactorChallenge() {
                 {({ errors, processing, clearErrors }) => (
                     <FieldGroup>
                         {showRecoveryInput ? (
-                            <Field>
+                            <Field data-invalid={!!errors.recovery_code}>
                                 <Input
+                                    aria-invalid={!!errors.recovery_code}
                                     name="recovery_code"
                                     type="text"
                                     placeholder="Enter recovery code"
@@ -76,9 +77,13 @@ export default function TwoFactorChallenge() {
                                 <InputError message={errors.recovery_code} />
                             </Field>
                         ) : (
-                            <Field className="items-center text-center">
+                            <Field
+                                data-invalid={!!errors.code}
+                                className="items-center text-center"
+                            >
                                 <div className="flex w-full items-center justify-center">
                                     <InputOTP
+                                        aria-invalid={!!errors.code}
                                         name="code"
                                         maxLength={OTP_MAX_LENGTH}
                                         value={code}
@@ -92,6 +97,9 @@ export default function TwoFactorChallenge() {
                                                 { length: OTP_MAX_LENGTH },
                                                 (_, index) => (
                                                     <InputOTPSlot
+                                                        aria-invalid={
+                                                            !!errors.code
+                                                        }
                                                         key={index}
                                                         index={index}
                                                     />

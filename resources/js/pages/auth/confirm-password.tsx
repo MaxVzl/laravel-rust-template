@@ -55,6 +55,7 @@ export default function ConfirmPassword({ hasPasskeys }: Props) {
                         </Field>
 
                         <Button
+                            type="submit"
                             className="w-full"
                             disabled={processing}
                             data-test="confirm-password-button"

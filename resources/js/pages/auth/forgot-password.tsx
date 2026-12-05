@@ -40,6 +40,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
                             </Field>
 
                             <Button
+                                type="submit"
                                 className="w-full"
                                 disabled={processing}
                                 data-test="email-password-reset-link-button"

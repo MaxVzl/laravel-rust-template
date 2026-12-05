@@ -105,6 +105,7 @@ export default function Profile({
 
                             <div>
                                 <Button
+                                    type="submit"
                                     disabled={processing}
                                     data-test="update-profile-button"
                                 >

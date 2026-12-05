@@ -110,6 +110,7 @@ export default function Security(props: Props) {
 
                             <div>
                                 <Button
+                                    type="submit"
                                     disabled={processing}
                                     data-test="update-password-button"
                                 >

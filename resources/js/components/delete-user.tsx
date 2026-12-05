@@ -1,8 +1,10 @@
 import { Form } from '@inertiajs/react';
+import { WarningIcon } from '@phosphor-icons/react';
 import { useRef } from 'react';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -13,7 +15,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
+import { Field, FieldLabel } from '@/components/ui/field';
 import { routes } from '@/routes';
 
 export default function DeleteUser() {
@@ -26,13 +28,14 @@ export default function DeleteUser() {
                 title="Delete account"
                 description="Delete your account and all of its resources"
             />
-            <div className="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10">
-                <div className="relative space-y-0.5 text-red-600 dark:text-red-100">
-                    <p className="font-medium">Warning</p>
-                    <p className="text-sm">
+            <div className="flex flex-col items-start gap-4">
+                <Alert variant="destructive">
+                    <WarningIcon />
+                    <AlertTitle>Warning</AlertTitle>
+                    <AlertDescription>
                         Please proceed with caution, this cannot be undone.
-                    </p>
-                </div>
+                    </AlertDescription>
+                </Alert>
 
                 <Dialog>
                     <DialogTrigger
@@ -68,13 +71,13 @@ export default function DeleteUser() {
                         >
                             {({ resetAndClearErrors, processing, errors }) => (
                                 <>
-                                    <div className="grid gap-2">
-                                        <Label
+                                    <Field>
+                                        <FieldLabel
                                             htmlFor="password"
                                             className="sr-only"
                                         >
                                             Password
-                                        </Label>
+                                        </FieldLabel>
 
                                         <PasswordInput
                                             id="password"
@@ -85,7 +88,7 @@ export default function DeleteUser() {
                                         />
 
                                         <InputError message={errors.password} />
-                                    </div>
+                                    </Field>
 
                                     <DialogFooter className="gap-2">
                                         <DialogClose

@@ -26,7 +26,7 @@ export function NavFooter({
                     {items.map((item) => (
                         <SidebarMenuItem key={item.title}>
                             <SidebarMenuButton
-                                className="text-neutral-600 hover:text-neutral-800 dark:text-neutral-300 dark:hover:text-neutral-100"
+                                className="text-sidebar-foreground/70 hover:text-sidebar-foreground"
                                 render={
                                     <a
                                         href={toUrl(item.href)}
@@ -35,7 +35,7 @@ export function NavFooter({
                                     />
                                 }
                             >
-                                {item.icon && <item.icon className="h-5 w-5" />}
+                                {item.icon && <item.icon />}
                                 <span>{item.title}</span>
                             </SidebarMenuButton>
                         </SidebarMenuItem>

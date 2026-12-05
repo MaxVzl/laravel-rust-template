@@ -1,26 +1,28 @@
 import { Head } from '@inertiajs/react';
+import { Card } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
 import { routes } from '@/routes';
+
+function PlaceholderCard({ className }: { className?: string }) {
+    return (
+        <Card className={cn('relative p-0', className)}>
+            <PlaceholderPattern className="absolute inset-0 size-full stroke-foreground/20" />
+        </Card>
+    );
+}
 
 export default function Dashboard() {
     return (
         <>
             <Head title="Dashboard" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto p-4">
                 <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
+                    <PlaceholderCard className="aspect-video" />
+                    <PlaceholderCard className="aspect-video" />
+                    <PlaceholderCard className="aspect-video" />
                 </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                </div>
+                <PlaceholderCard className="min-h-[100vh] flex-1 md:min-h-min" />
             </div>
         </>
     );

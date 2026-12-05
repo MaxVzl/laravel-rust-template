@@ -2,7 +2,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"npm run dev:server\" \"npm run dev:queue\" \"npm run dev:vite\"",
+        "dev": "concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"pnpm run dev:server\" \"pnpm run dev:queue\" \"pnpm run dev:vite\"",
         "dev:server": "nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
         "dev:queue": "nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
         "dev:vite": "vp dev",
@@ -46,11 +46,8 @@
         "oxc-transform-react": "^0.156.0",
         "vite-plus": "1.8.0"
     },
-    "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
-    },
     "engines": {
         "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
     },
-    "packageManager": "npm@11.19.0"
+    "packageManager": "pnpm@10.6.2"
 }

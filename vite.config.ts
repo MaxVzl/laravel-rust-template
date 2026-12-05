@@ -13,6 +13,8 @@ export default defineConfig({
             'storage/**',
             'target/**',
             'resources/js/components/ui/*',
+            '.agents/skills/shadcn/**',
+            '.claude/skills/shadcn/**',
         ],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
     },
@@ -25,6 +27,8 @@ export default defineConfig({
             'Cargo.toml',
             'resources/views/**',
             'resources/js/components/ui/*',
+            '.agents/skills/shadcn/**',
+            'skills-lock.json',
         ],
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],

@@ -1,12 +1,18 @@
 import { Form, Head } from '@inertiajs/react';
+import AlertStatus from '@/components/alert-status';
 import InputError from '@/components/input-error';
 import PasskeyVerify from '@/components/passkey-verify';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import {
+    Field,
+    FieldDescription,
+    FieldGroup,
+    FieldLabel,
+} from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { routes } from '@/routes';
 
@@ -26,62 +32,67 @@ export default function Login({ status, canResetPassword }: Props) {
                 action={routes.login}
                 method="post"
                 resetOnSuccess={['password']}
-                className="flex flex-col gap-6"
             >
                 {({ processing, errors }) => (
-                    <>
-                        <div className="grid gap-6">
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
-                                <Input
-                                    id="email"
-                                    type="email"
-                                    name="email"
-                                    required
-                                    autoFocus
-                                    tabIndex={1}
-                                    autoComplete="email"
-                                    placeholder="email@example.com"
-                                />
-                                <InputError message={errors.email} />
-                            </div>
+                    <FieldGroup>
+                        <Field>
+                            <FieldLabel htmlFor="email">
+                                Email address
+                            </FieldLabel>
+                            <Input
+                                id="email"
+                                type="email"
+                                name="email"
+                                required
+                                autoFocus
+                                tabIndex={1}
+                                autoComplete="email"
+                                placeholder="email@example.com"
+                            />
+                            <InputError message={errors.email} />
+                        </Field>
 
-                            <div className="grid gap-2">
-                                <div className="flex items-center">
-                                    <Label htmlFor="password">Password</Label>
-                                    {canResetPassword && (
-                                        <TextLink
-                                            href={routes.password.request}
-                                            className="ml-auto text-sm"
-                                            tabIndex={5}
-                                        >
-                                            Forgot your password?
-                                        </TextLink>
-                                    )}
-                                </div>
-                                <PasswordInput
-                                    id="password"
-                                    name="password"
-                                    required
-                                    tabIndex={2}
-                                    autoComplete="current-password"
-                                    placeholder="Password"
-                                />
-                                <InputError message={errors.password} />
+                        <Field>
+                            <div className="flex items-center">
+                                <FieldLabel htmlFor="password">
+                                    Password
+                                </FieldLabel>
+                                {canResetPassword && (
+                                    <TextLink
+                                        href={routes.password.request}
+                                        className="ml-auto text-xs"
+                                        tabIndex={5}
+                                    >
+                                        Forgot your password?
+                                    </TextLink>
+                                )}
                             </div>
+                            <PasswordInput
+                                id="password"
+                                name="password"
+                                required
+                                tabIndex={2}
+                                autoComplete="current-password"
+                                placeholder="Password"
+                            />
+                            <InputError message={errors.password} />
+                        </Field>
 
-                            <div className="flex items-center space-x-3">
-                                <Checkbox
-                                    id="remember"
-                                    name="remember"
-                                    tabIndex={3}
-                                />
-                                <Label htmlFor="remember">Remember me</Label>
-                            </div>
+                        <Field orientation="horizontal">
+                            <Checkbox
+                                id="remember"
+                                name="remember"
+                                tabIndex={3}
+                            />
+                            <FieldLabel htmlFor="remember">
+                                Remember me
+                            </FieldLabel>
+                        </Field>
 
+                        <Field>
                             <Button
                                 type="submit"
-                                className="mt-4 w-full"
+                                className="w-full"
                                 tabIndex={4}
                                 disabled={processing}
                                 data-test="login-button"
@@ -89,22 +100,18 @@ export default function Login({ status, canResetPassword }: Props) {
                                 {processing && <Spinner />}
                                 Log in
                             </Button>
-                        </div>
-                        <div className="text-center text-sm text-muted-foreground">
-                            Don't have an account?{' '}
-                            <TextLink href={routes.register} tabIndex={5}>
-                                Sign up
-                            </TextLink>
-                        </div>
-                    </>
+                            <FieldDescription className="text-center">
+                                Don't have an account?{' '}
+                                <TextLink href={routes.register} tabIndex={5}>
+                                    Sign up
+                                </TextLink>
+                            </FieldDescription>
+                        </Field>
+                    </FieldGroup>
                 )}
             </Form>
 
-            {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    {status}
-                </div>
-            )}
+            {status && <AlertStatus message={status} />}
         </>
     );
 }

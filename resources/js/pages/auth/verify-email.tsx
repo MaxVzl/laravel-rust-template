@@ -1,5 +1,7 @@
 // Components
 import { Form, Head } from '@inertiajs/react';
+import AlertStatus from '@/components/alert-status';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
@@ -11,26 +13,27 @@ export default function VerifyEmail({ status }: { status?: string }) {
             <Head title="Email verification" />
 
             {status === 'verification-link-sent' && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    A new verification link has been sent to the email address
-                    you provided during registration.
-                </div>
+                <AlertStatus message="A new verification link has been sent to the email address you provided during registration." />
             )}
 
             {status && status !== 'verification-link-sent' && (
-                <div className="mb-4 text-center text-sm font-medium text-red-600">
-                    {status}
-                </div>
+                <Alert variant="destructive">
+                    <AlertDescription>{status}</AlertDescription>
+                </Alert>
             )}
 
             <Form
                 action={routes.verification.send}
                 method="post"
-                className="space-y-6 text-center"
+                className="flex flex-col items-center gap-6"
             >
                 {({ processing }) => (
                     <>
-                        <Button disabled={processing} variant="secondary">
+                        <Button
+                            type="submit"
+                            disabled={processing}
+                            variant="secondary"
+                        >
                             {processing && <Spinner />}
                             Resend verification email
                         </Button>
@@ -39,7 +42,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
                             href={routes.logout}
                             method="post"
                             as="button"
-                            className="mx-auto block text-sm"
+                            className="text-xs"
                         >
                             Log out
                         </TextLink>

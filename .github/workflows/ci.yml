@@ -61,19 +61,21 @@ jobs:
         steps:
             - uses: actions/checkout@v7
 
+            - uses: pnpm/action-setup@v6
+
             - uses: actions/setup-node@v7
               with:
                   node-version: 24
-                  cache: npm
+                  cache: pnpm
 
             - name: Install dependencies
-              run: npm ci
+              run: pnpm install --frozen-lockfile
 
             - name: Typecheck
-              run: npm run types:check
+              run: pnpm run types:check
 
             - name: Lint and format
-              run: npm run check
+              run: pnpm run check
 
             - name: Build assets
-              run: npm run build
+              run: pnpm run build

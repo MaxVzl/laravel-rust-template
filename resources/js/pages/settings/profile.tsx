@@ -29,7 +29,7 @@ export default function Profile({
 
             <h1 className="sr-only">Profile settings</h1>
 
-            <div className="space-y-6">
+            <div className="flex flex-col gap-6">
                 <Heading
                     variant="small"
                     title="Profile"
@@ -45,10 +45,11 @@ export default function Profile({
                 >
                     {({ processing, errors }) => (
                         <FieldGroup>
-                            <Field>
+                            <Field data-invalid={!!errors.name}>
                                 <FieldLabel htmlFor="name">Name</FieldLabel>
 
                                 <Input
+                                    aria-invalid={!!errors.name}
                                     id="name"
                                     defaultValue={auth.user?.name}
                                     name="name"
@@ -60,12 +61,13 @@ export default function Profile({
                                 <InputError message={errors.name} />
                             </Field>
 
-                            <Field>
+                            <Field data-invalid={!!errors.email}>
                                 <FieldLabel htmlFor="email">
                                     Email address
                                 </FieldLabel>
 
                                 <Input
+                                    aria-invalid={!!errors.email}
                                     id="email"
                                     type="email"
                                     defaultValue={auth.user?.email}

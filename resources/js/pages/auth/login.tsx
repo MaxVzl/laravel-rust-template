@@ -35,11 +35,12 @@ export default function Login({ status, canResetPassword }: Props) {
             >
                 {({ processing, errors }) => (
                     <FieldGroup>
-                        <Field>
+                        <Field data-invalid={!!errors.email}>
                             <FieldLabel htmlFor="email">
                                 Email address
                             </FieldLabel>
                             <Input
+                                aria-invalid={!!errors.email}
                                 id="email"
                                 type="email"
                                 name="email"
@@ -52,7 +53,7 @@ export default function Login({ status, canResetPassword }: Props) {
                             <InputError message={errors.email} />
                         </Field>
 
-                        <Field>
+                        <Field data-invalid={!!errors.password}>
                             <div className="flex items-center">
                                 <FieldLabel htmlFor="password">
                                     Password
@@ -68,6 +69,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                 )}
                             </div>
                             <PasswordInput
+                                aria-invalid={!!errors.password}
                                 id="password"
                                 name="password"
                                 required

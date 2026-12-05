@@ -26,7 +26,7 @@ export default function Security(props: Props) {
 
             <h1 className="sr-only">Security settings</h1>
 
-            <div className="space-y-6">
+            <div className="flex flex-col gap-6">
                 <Heading
                     variant="small"
                     title="Update password"
@@ -57,12 +57,13 @@ export default function Security(props: Props) {
                 >
                     {({ errors, processing }) => (
                         <FieldGroup>
-                            <Field>
+                            <Field data-invalid={!!errors.current_password}>
                                 <FieldLabel htmlFor="current_password">
                                     Current password
                                 </FieldLabel>
 
                                 <PasswordInput
+                                    aria-invalid={!!errors.current_password}
                                     id="current_password"
                                     ref={currentPasswordInput}
                                     name="current_password"
@@ -73,12 +74,13 @@ export default function Security(props: Props) {
                                 <InputError message={errors.current_password} />
                             </Field>
 
-                            <Field>
+                            <Field data-invalid={!!errors.password}>
                                 <FieldLabel htmlFor="password">
                                     New password
                                 </FieldLabel>
 
                                 <PasswordInput
+                                    aria-invalid={!!errors.password}
                                     id="password"
                                     ref={passwordInput}
                                     name="password"
@@ -90,12 +92,17 @@ export default function Security(props: Props) {
                                 <InputError message={errors.password} />
                             </Field>
 
-                            <Field>
+                            <Field
+                                data-invalid={!!errors.password_confirmation}
+                            >
                                 <FieldLabel htmlFor="password_confirmation">
                                     Confirm password
                                 </FieldLabel>
 
                                 <PasswordInput
+                                    aria-invalid={
+                                        !!errors.password_confirmation
+                                    }
                                     id="password_confirmation"
                                     name="password_confirmation"
                                     autoComplete="new-password"

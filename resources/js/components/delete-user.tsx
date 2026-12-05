@@ -22,7 +22,7 @@ export default function DeleteUser() {
     const passwordInput = useRef<HTMLInputElement>(null);
 
     return (
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6">
             <Heading
                 variant="small"
                 title="Delete account"
@@ -67,11 +67,11 @@ export default function DeleteUser() {
                             }}
                             onError={() => passwordInput.current?.focus()}
                             resetOnSuccess
-                            className="space-y-6"
+                            className="flex flex-col gap-6"
                         >
                             {({ resetAndClearErrors, processing, errors }) => (
                                 <>
-                                    <Field>
+                                    <Field data-invalid={!!errors.password}>
                                         <FieldLabel
                                             htmlFor="password"
                                             className="sr-only"
@@ -80,6 +80,7 @@ export default function DeleteUser() {
                                         </FieldLabel>
 
                                         <PasswordInput
+                                            aria-invalid={!!errors.password}
                                             id="password"
                                             name="password"
                                             ref={passwordInput}
@@ -90,11 +91,11 @@ export default function DeleteUser() {
                                         <InputError message={errors.password} />
                                     </Field>
 
-                                    <DialogFooter className="gap-2">
+                                    <DialogFooter>
                                         <DialogClose
                                             render={
                                                 <Button
-                                                    variant="secondary"
+                                                    variant="outline"
                                                     onClick={() =>
                                                         resetAndClearErrors()
                                                     }

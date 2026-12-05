@@ -29,9 +29,10 @@ export default function Register({ passwordRules }: Props) {
             >
                 {({ processing, errors }) => (
                     <FieldGroup>
-                        <Field>
+                        <Field data-invalid={!!errors.name}>
                             <FieldLabel htmlFor="name">Name</FieldLabel>
                             <Input
+                                aria-invalid={!!errors.name}
                                 id="name"
                                 type="text"
                                 required
@@ -44,11 +45,12 @@ export default function Register({ passwordRules }: Props) {
                             <InputError message={errors.name} />
                         </Field>
 
-                        <Field>
+                        <Field data-invalid={!!errors.email}>
                             <FieldLabel htmlFor="email">
                                 Email address
                             </FieldLabel>
                             <Input
+                                aria-invalid={!!errors.email}
                                 id="email"
                                 type="email"
                                 required
@@ -60,9 +62,10 @@ export default function Register({ passwordRules }: Props) {
                             <InputError message={errors.email} />
                         </Field>
 
-                        <Field>
+                        <Field data-invalid={!!errors.password}>
                             <FieldLabel htmlFor="password">Password</FieldLabel>
                             <PasswordInput
+                                aria-invalid={!!errors.password}
                                 id="password"
                                 required
                                 tabIndex={3}
@@ -74,11 +77,12 @@ export default function Register({ passwordRules }: Props) {
                             <InputError message={errors.password} />
                         </Field>
 
-                        <Field>
+                        <Field data-invalid={!!errors.password_confirmation}>
                             <FieldLabel htmlFor="password_confirmation">
                                 Confirm password
                             </FieldLabel>
                             <PasswordInput
+                                aria-invalid={!!errors.password_confirmation}
                                 id="password_confirmation"
                                 required
                                 tabIndex={4}

@@ -38,7 +38,7 @@ export function NavUser() {
                         }
                     >
                         <UserInfo user={auth.user} />
-                        <CaretUpDownIcon className="ml-auto size-4" />
+                        <CaretUpDownIcon className="ml-auto" />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                         className="w-(--anchor-width) min-w-56"

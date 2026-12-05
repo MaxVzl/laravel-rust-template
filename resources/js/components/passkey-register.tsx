@@ -9,6 +9,7 @@ import {
     FieldGroup,
     FieldLabel,
 } from '@/components/ui/field';
+import { Spinner } from '@/components/ui/spinner';
 
 type Props = {
     onSuccess: () => void;
@@ -80,9 +81,10 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
     return (
         <form onSubmit={handleSubmit} className="border bg-muted/50 p-4">
             <FieldGroup>
-                <Field>
+                <Field data-invalid={!!error}>
                     <FieldLabel htmlFor="passkey-name">Passkey name</FieldLabel>
                     <Input
+                        aria-invalid={!!error}
                         id="passkey-name"
                         type="text"
                         value={name}
@@ -98,7 +100,8 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
 
                 <div className="flex gap-2">
                     <Button type="submit" disabled={isLoading || !name.trim()}>
-                        {isLoading ? 'Registering...' : 'Register passkey'}
+                        {isLoading && <Spinner data-icon="inline-start" />}
+                        Register passkey
                     </Button>
                     <Button
                         type="button"

@@ -63,10 +63,10 @@ export default function ManagePasskeys(props: Props) {
             />
 
             {passkeys.length > 0 ? (
-                <ItemGroup className="border">
+                <ItemGroup className="gap-0 border">
                     {passkeys.map((passkey, index) => (
                         <Fragment key={passkey.id}>
-                            {index > 0 && <ItemSeparator />}
+                            {index > 0 && <ItemSeparator className="my-0" />}
                             <PasskeyItem
                                 passkey={passkey}
                                 onDelete={handleDelete}

@@ -51,3 +51,4 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `shadcn` — Adding, composing, and styling shadcn/ui components (Base UI primitives, `base-lyra` style, Phosphor icons) via the shadcn CLI and `components.json`.

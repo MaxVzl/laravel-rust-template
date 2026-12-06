@@ -26,8 +26,15 @@ export async function renderTerrain(
                 alpha: { src: 'one', dst: 'one-minus-src-alpha' },
             },
         });
+        // Additive blending makes overlapping dots glow like lava in dark mode.
+        const lava = draw(gpu, {
+            shader,
+            vertices: 6,
+            instances: COLUMNS * ROWS,
+            blend: 'additive',
+        });
 
-        await terrain.compile(output);
+        await Promise.all([terrain.compile(output), lava.compile(output)]);
 
         const reducedMotion = window.matchMedia(
             '(prefers-reduced-motion: reduce)',
@@ -35,7 +42,10 @@ export async function renderTerrain(
         const time = clock(gpu);
 
         frameLoop(gpu, (frame) => {
-            terrain.set({
+            const dark = document.documentElement.classList.contains('dark');
+            const pass = dark ? lava : terrain;
+
+            pass.set({
                 params: {
                     resolution: output.size,
                     time: reducedMotion ? 0 : time.time,
@@ -46,9 +56,10 @@ export async function renderTerrain(
                     aspect: output.size[0] / output.size[1],
                     columns: COLUMNS,
                     rows: ROWS,
+                    dark: dark ? 1 : 0,
                 },
             });
-            frame.pass(output, terrain);
+            frame.pass(output, pass);
         });
 
         return () => gpu.dispose();

@@ -6,6 +6,7 @@ struct Params {
   aspect: f32,
   columns: f32,
   rows: f32,
+  dark: f32,
 }
 
 @group(0) @binding(0) var<uniform> params: Params;
@@ -19,6 +20,9 @@ const PITCH = 0.2;
 const FOCAL = 1.6;
 const RED = vec3f(0.961, 0.188, 0.012);
 const EMBER = vec3f(0.55, 0.09, 0.03);
+const MAGMA = vec3f(0.42, 0.03, 0.0);
+const LAVA = vec3f(1.0, 0.32, 0.02);
+const WHITE_HOT = vec3f(1.0, 0.82, 0.42);
 
 fn hash(p: vec2f) -> f32 {
   return fract(sin(dot(p, vec2f(127.1, 311.7))) * 43758.5453);
@@ -89,8 +93,16 @@ struct VertexOut {
 
   var out: VertexOut;
   out.local = corner;
-  out.color = mix(EMBER, RED, smoothstep(0.2, 0.7, height));
-  out.alpha = far * near * (0.45 + height * 0.55) * params.intro;
+  let light = mix(EMBER, RED, smoothstep(0.2, 0.7, height));
+
+  // Slow heat currents drifting across the field, brightest on the crests.
+  let heat = noise(ground * 0.35 + vec2f(params.time * 0.15, -params.time * 0.25));
+  let glow = clamp(height * 0.8 + heat * 0.5 - 0.15, 0.0, 1.0);
+  let lava = mix(mix(MAGMA, LAVA, smoothstep(0.0, 0.55, glow)), WHITE_HOT, smoothstep(0.6, 1.0, glow));
+
+  out.color = mix(light, lava, params.dark);
+  // The dark pass blends additively, so dense rows would blow out at full alpha.
+  out.alpha = far * near * (0.45 + height * 0.55) * params.intro * mix(1.0, 0.55, params.dark);
 
   let size = clamp(11.0 / depth, 0.9, 3.6) * params.pixelRatio;
 

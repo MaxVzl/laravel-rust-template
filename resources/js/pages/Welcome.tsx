@@ -17,7 +17,7 @@ export default function Welcome({ laravelVersion }: Props) {
 
     return (
         <>
-            <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">
+            <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c] dark:bg-[#0b0605] dark:text-zinc-400">
                 <Terrain />
 
                 <header className="absolute inset-x-0 top-0 z-10 flex justify-end p-6">
@@ -56,7 +56,7 @@ export default function Welcome({ laravelVersion }: Props) {
                         src={laravel}
                         alt="Laravel"
                         title={`Laravel for Rust v${laravelVersion}`}
-                        className="h-6 w-auto opacity-65"
+                        className="h-6 w-auto opacity-65 dark:invert"
                     />
                     <a
                         href={docs}
@@ -103,10 +103,11 @@ function Terrain() {
         <>
             {!rendering && (
                 <div
-                    className="absolute inset-0 bg-cover bg-top bg-no-repeat opacity-20"
+                    className="absolute inset-0 bg-cover bg-top bg-no-repeat opacity-20 dark:hidden"
                     style={{ backgroundImage: `url(${sky})` }}
                 />
             )}
+            <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_80%_60%_at_50%_110%,rgb(245_48_3/0.28),rgb(140_20_5/0.08)_55%,transparent_80%)] dark:block" />
             <canvas
                 ref={canvas}
                 aria-hidden

@@ -3,7 +3,7 @@ import InputError from '@/components/input-error';
 import PasskeyVerify from '@/components/passkey-verify';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Spinner } from '@/components/ui/spinner';
 import { routes } from '@/routes';
 
@@ -40,10 +40,11 @@ export default function ConfirmPassword({ hasPasskeys }: Props) {
                 resetOnSuccess={['password']}
             >
                 {({ processing, errors }) => (
-                    <div className="space-y-6">
-                        <div className="grid gap-2">
-                            <Label htmlFor="password">Password</Label>
+                    <FieldGroup>
+                        <Field data-invalid={!!errors.password}>
+                            <FieldLabel htmlFor="password">Password</FieldLabel>
                             <PasswordInput
+                                aria-invalid={!!errors.password}
                                 id="password"
                                 name="password"
                                 placeholder="Password"
@@ -52,19 +53,18 @@ export default function ConfirmPassword({ hasPasskeys }: Props) {
                             />
 
                             <InputError message={errors.password} />
-                        </div>
+                        </Field>
 
-                        <div className="flex items-center">
-                            <Button
-                                className="w-full"
-                                disabled={processing}
-                                data-test="confirm-password-button"
-                            >
-                                {processing && <Spinner />}
-                                Confirm password
-                            </Button>
-                        </div>
-                    </div>
+                        <Button
+                            type="submit"
+                            className="w-full"
+                            disabled={processing}
+                            data-test="confirm-password-button"
+                        >
+                            {processing && <Spinner />}
+                            Confirm password
+                        </Button>
+                    </FieldGroup>
                 )}
             </Form>
         </>

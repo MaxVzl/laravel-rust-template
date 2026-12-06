@@ -3,7 +3,13 @@ import { useState } from 'react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import {
+    Field,
+    FieldDescription,
+    FieldGroup,
+    FieldLabel,
+} from '@/components/ui/field';
+import { Spinner } from '@/components/ui/spinner';
 
 type Props = {
     onSuccess: () => void;
@@ -58,7 +64,7 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
 
     if (!isSupported) {
         return (
-            <div className="text-sm text-muted-foreground">
+            <div className="text-xs/relaxed text-muted-foreground">
                 Passkeys are not supported in this browser.
             </div>
         );
@@ -73,36 +79,39 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
     }
 
     return (
-        <form
-            onSubmit={handleSubmit}
-            className="space-y-4 rounded-lg border border-border bg-muted/50 p-4"
-        >
-            <div className="grid gap-2">
-                <Label htmlFor="passkey-name">Passkey name</Label>
-                <Input
-                    id="passkey-name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g., MacBook Pro, iPhone"
-                    className="mt-1 block w-full border-foreground/20"
-                    autoFocus
-                />
-                <p className="text-xs text-muted-foreground">
-                    A name helps you identify this passkey later.
-                </p>
-            </div>
+        <form onSubmit={handleSubmit} className="border bg-muted/50 p-4">
+            <FieldGroup>
+                <Field data-invalid={!!error}>
+                    <FieldLabel htmlFor="passkey-name">Passkey name</FieldLabel>
+                    <Input
+                        aria-invalid={!!error}
+                        id="passkey-name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="e.g., MacBook Pro, iPhone"
+                        autoFocus
+                    />
+                    <FieldDescription>
+                        A name helps you identify this passkey later.
+                    </FieldDescription>
+                    <InputError message={error ?? undefined} />
+                </Field>
 
-            {error && <InputError message={error} />}
-
-            <div className="flex gap-2">
-                <Button type="submit" disabled={isLoading || !name.trim()}>
-                    {isLoading ? 'Registering...' : 'Register passkey'}
-                </Button>
-                <Button type="button" variant="ghost" onClick={handleCancel}>
-                    Cancel
-                </Button>
-            </div>
+                <div className="flex gap-2">
+                    <Button type="submit" disabled={isLoading || !name.trim()}>
+                        {isLoading && <Spinner data-icon="inline-start" />}
+                        Register passkey
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={handleCancel}
+                    >
+                        Cancel
+                    </Button>
+                </div>
+            </FieldGroup>
         </form>
     );
 }

@@ -1,8 +1,17 @@
 import { router } from '@inertiajs/react';
-import { KeyRound } from 'lucide-react';
+import { KeyIcon } from '@phosphor-icons/react';
+import { Fragment } from 'react';
 import Heading from '@/components/heading';
 import PasskeyItem from '@/components/passkey-item';
 import PasskeyRegistration from '@/components/passkey-register';
+import {
+    Empty,
+    EmptyDescription,
+    EmptyHeader,
+    EmptyMedia,
+    EmptyTitle,
+} from '@/components/ui/empty';
+import { ItemGroup, ItemSeparator } from '@/components/ui/item';
 import type { Passkey } from '@/types/auth';
 import { routes } from '@/routes';
 
@@ -13,15 +22,17 @@ export type Props = {
 
 const EmptyState = () => {
     return (
-        <div className="p-8 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
-                <KeyRound className="h-7 w-7 text-muted-foreground" />
-            </div>
-            <p className="font-medium">No passkeys yet</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-                Add a passkey to sign in without a password
-            </p>
-        </div>
+        <Empty className="border">
+            <EmptyHeader>
+                <EmptyMedia variant="icon">
+                    <KeyIcon />
+                </EmptyMedia>
+                <EmptyTitle>No passkeys yet</EmptyTitle>
+                <EmptyDescription>
+                    Add a passkey to sign in without a password
+                </EmptyDescription>
+            </EmptyHeader>
+        </Empty>
     );
 };
 
@@ -44,26 +55,28 @@ export default function ManagePasskeys(props: Props) {
     }
 
     return (
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6">
             <Heading
                 variant="small"
                 title="Passkeys"
                 description="Manage your passkeys for passwordless sign-in"
             />
 
-            <div className="overflow-hidden rounded-lg border border-border">
-                {passkeys.length > 0 ? (
-                    passkeys.map((passkey) => (
-                        <PasskeyItem
-                            key={passkey.id}
-                            passkey={passkey}
-                            onDelete={handleDelete}
-                        />
-                    ))
-                ) : (
-                    <EmptyState />
-                )}
-            </div>
+            {passkeys.length > 0 ? (
+                <ItemGroup className="gap-0 border">
+                    {passkeys.map((passkey, index) => (
+                        <Fragment key={passkey.id}>
+                            {index > 0 && <ItemSeparator className="my-0" />}
+                            <PasskeyItem
+                                passkey={passkey}
+                                onDelete={handleDelete}
+                            />
+                        </Fragment>
+                    ))}
+                </ItemGroup>
+            ) : (
+                <EmptyState />
+            )}
 
             <PasskeyRegistration onSuccess={handleRegisterSuccess} />
         </div>

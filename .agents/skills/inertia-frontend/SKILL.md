@@ -33,15 +33,15 @@ Put reusable components in `resources/js/components/`, layouts in `resources/js/
 - Always use Inertia's `<Link>` component (not `<a>` tags) for internal links so navigation stays client-side.
 - Prefer Inertia's `<Form>` component from `@inertiajs/react` for form submissions (it handles CSRF, validation errors, `processing`, and resets cleanly). Use `useForm` only when you need programmatic control, and never submit raw `<form>` elements without Inertia.
 - Always handle the initial `undefined` state with a loading or skeleton state when rendering deferred props.
-- Configure Tailwind CSS v4 theme tokens in `resources/css/app.css` with `@import "tailwindcss";` and `@theme` (do not create a `tailwind.config.js`). Avoid deprecated v3 utilities (`bg-opacity-*` → `bg-blue-500/50`, `flex-shrink-*` → `shrink-*`, `flex-grow-*` → `grow-*`), prefer `gap-*` over margins for spacing between siblings, and match existing `dark:` variants if the app supports dark mode.
+- Configure Tailwind CSS v4 theme tokens in `resources/css/app.css` with `@import "tailwindcss";` and `@theme` (do not create a `tailwind.config.js`). Avoid deprecated v3 utilities (`bg-opacity-*` → `bg-blue-500/50`, `flex-shrink-*` → `shrink-*`, `flex-grow-*` → `grow-*`), prefer `gap-*` over margins for spacing between siblings, and rely on the theme tokens (`bg-background`, `text-muted-foreground`…) for dark mode instead of manual `dark:` colour overrides.
 - If SSR is enabled, keep initial server and client renders identical—pass timestamps, locale, or random values from Rust props, or initialize browser-only state inside `useEffect`.
-- If frontend changes aren't appearing or you hit a Vite manifest error, run `npm run build` (or ensure `npm run dev` is running).
+- If frontend changes aren't appearing or you hit a Vite manifest error, run `pnpm run build` (or ensure `pnpm run dev` is running).
 
 ## Verification Commands
 
 ```sh
-npm run types:check   # TypeScript typecheck (tsc --noEmit)
-npm run check         # Vite Plus lint/format check
-npm run build         # Production frontend build
-npm run build:ssr     # Production client + SSR build
+pnpm run types:check  # TypeScript typecheck (tsc --noEmit)
+pnpm run check        # Vite Plus lint/format check
+pnpm run build        # Production frontend build
+pnpm run build:ssr    # Production client + SSR build
 ```

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "shadcn": {
+      "source": "shadcn/ui",
+      "sourceType": "github",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "computedHash": "9a289f38f408c62d6b9df766dfccadc94455ca9d32dbc7f8380272033b5745bc"
+    }
+  }
+}

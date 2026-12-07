@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/MaxVzl/laravel-rust-template/compare/v0.3.0...v0.3.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* call the Coolify deploy webhook with POST ([#17](https://github.com/MaxVzl/laravel-rust-template/issues/17)) ([7b05940](https://github.com/MaxVzl/laravel-rust-template/commit/7b0594056e3a9017d1d58b22bb6cf644355181b3))
+
 ## [0.3.0](https://github.com/MaxVzl/laravel-rust-template/compare/v0.2.0...v0.3.0) (2026-12-07)
 
 

@@ -36,6 +36,23 @@ After running `laravel migrate` and `laravel db:seed`, you can sign in with the 
 - Email: `test@example.com`
 - Password: `password`
 
+## Deployment
+
+The `Dockerfile` builds a production image: the release binary, the Vite assets, and the views, served on port `8000` with a health check on `/up`. The `Docker` workflow pushes it to `ghcr.io/<owner>/<repo>`:
+
+- every push to `main` publishes `main` and `sha-<commit>`;
+- every release cut by release-please publishes `X.Y.Z`, `X.Y` and `latest`.
+
+To run it on [Coolify](https://coolify.io):
+
+1. Create a PostgreSQL database.
+2. Create an application from the Docker image `ghcr.io/<owner>/<repo>:latest`, on port `8000`, with your domain. If the package is private, add a GHCR login to the server first.
+3. Set its environment: `APP_KEY` (from `laravel key:generate --show`), `APP_URL` (your exact HTTPS URL, which passkeys and trusted hosts depend on), `DATABASE_URL` (the database's internal URL), and a real mailer such as `MAIL_MAILER=resend` with `RESEND_API_KEY`, since verification and password reset emails go nowhere with `log`. Sessions, cache and queue default to the database.
+4. Set the post-deployment command to `./laravel-rust-template migrate --force`.
+5. To redeploy on every release, copy the application's deploy webhook and an API token into the `COOLIFY_WEBHOOK` and `COOLIFY_TOKEN` repository secrets.
+
+The app trusts `X-Forwarded-*` headers from Docker networks (`trust_proxies` in `src/app.rs`), where Coolify's proxy runs. Once you add queued jobs or scheduled tasks, run `queue:work` as a second application on the same image, and `schedule:run` as a Coolify scheduled task every minute.
+
 ## Learning Laravel
 
 Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).

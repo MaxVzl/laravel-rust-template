@@ -15,6 +15,9 @@ permissions:
 jobs:
     release-please:
         runs-on: ubuntu-latest
+        outputs:
+            release_created: ${{ steps.release.outputs.release_created }}
+            version: ${{ steps.release.outputs.version }}
         steps:
             - uses: googleapis/release-please-action@v4
               id: release
@@ -46,3 +49,14 @@ jobs:
                   gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json body --jq .body > body.md
                   .github/scripts/authors-notes.sh "$GITHUB_REPOSITORY" < body.md > body-authors.md
                   cmp -s body.md body-authors.md || gh pr edit "$pr" --repo "$GITHUB_REPOSITORY" --body-file body-authors.md
+
+    docker:
+        needs: release-please
+        if: ${{ needs.release-please.outputs.release_created }}
+        uses: ./.github/workflows/docker.yml
+        with:
+            version: ${{ needs.release-please.outputs.version }}
+        permissions:
+            contents: read
+            packages: write
+        secrets: inherit

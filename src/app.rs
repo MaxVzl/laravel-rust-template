@@ -21,6 +21,8 @@ pub fn configure() -> ApplicationBuilder {
                 .health("/up");
         })
         .with_middleware(|middleware, _| {
+            // Docker networks, where Coolify's proxy forwards requests from.
+            middleware.trust_proxies(["10.0.0.0/8", "172.16.0.0/12"]);
             middleware.replace(EncryptCookies::except(["appearance", "sidebar_state"]));
             middleware.web(|web| {
                 web.append(handle_appearance::handle_appearance)

@@ -1,1 +1,1 @@
-CREATE DATABASE example_app_test;
+CREATE DATABASE laravel_rust_template_test;

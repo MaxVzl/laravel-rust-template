@@ -1,17 +1,17 @@
 services:
-    example-app-postgres:
+    laravel-rust-template-postgres:
         image: postgres:17-alpine
-        container_name: example-app-postgres
+        container_name: laravel-rust-template-postgres
         restart: unless-stopped
         ports:
             - '127.0.0.1:55441:5432'
         environment:
-            POSTGRES_USER: example_app
-            POSTGRES_PASSWORD: example_app
-            POSTGRES_DB: example_app
+            POSTGRES_USER: laravel_rust_template
+            POSTGRES_PASSWORD: laravel_rust_template
+            POSTGRES_DB: laravel_rust_template
         volumes:
-            - example-app-pg:/var/lib/postgresql/data
+            - laravel-rust-template-pg:/var/lib/postgresql/data
             - ./docker/init-databases.sql:/docker-entrypoint-initdb.d/10-init-databases.sql:ro
 
 volumes:
-    example-app-pg:
+    laravel-rust-template-pg:

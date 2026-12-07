@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/MaxVzl/laravel-rust-template/compare/v0.2.0...v0.3.0) (2026-12-07)
+
+
+### Features
+
+* publish a production Docker image to GHCR for Coolify ([#15](https://github.com/MaxVzl/laravel-rust-template/issues/15)) ([5306b0d](https://github.com/MaxVzl/laravel-rust-template/commit/5306b0d72072aa1b7e608d1d4ad42294c1421abb))
+
 ## [0.2.0](https://github.com/MaxVzl/laravel-rust-template/compare/v0.1.0...v0.2.0) (2026-12-06)
 
 

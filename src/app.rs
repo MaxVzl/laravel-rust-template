@@ -1,8 +1,11 @@
+use laravel::config::mail::MailerConfig;
 use laravel::cookie::EncryptCookies;
 use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
 
+use crate::config::services::Mailpit;
 use crate::http::middleware::{HandleInertiaRequests, example_middleware, handle_appearance};
+use crate::mail::MailpitTransport;
 use crate::models::User;
 use crate::routes;
 
@@ -10,6 +13,16 @@ pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_migrations(laravel::db::migrations!("database/migrations"))
         .with_schema(laravel::db::schema!("database/schema"))
+        .with_config(|config, _| {
+            config.mail.add_mailer("mailpit", MailerConfig::custom("mailpit"));
+        })
+        .with_services(|app| {
+            app.mail().extend("mailpit", async |app, _mailer| {
+                let url = app.config().section::<Mailpit>().url.clone();
+
+                Ok(MailpitTransport { url })
+            });
+        })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })
